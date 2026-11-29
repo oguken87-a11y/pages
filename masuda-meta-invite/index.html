@@ -31,6 +31,12 @@ p{margin:0}
 .target{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
 .target dt{color:var(--muted);font-size:.85rem}
 .target dd{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mailcp{font:inherit;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;margin-top:4px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--fg);border-radius:10px;padding:6px 14px;cursor:pointer;text-align:left}
+.mailcp span{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.mailcp em{font-style:normal;font-size:.8rem;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:1px 10px}
+.mailcp:hover{filter:brightness(.97)}
+.mailcp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mailcp.done{border-color:#1a7f4b}.mailcp.done em{background:#1a7f4b}
 button.copy{font:inherit;font-size:.8rem;font-weight:500;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:2px 12px;cursor:pointer}
 button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .route{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
@@ -131,7 +137,7 @@ button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   <dl class="target">
     <dt>招待する人</dt><dd>真田一功</dd>
-    <dt>メールアドレス</dt><dd><span id="mail">sanada@o-gu.co.jp</span><button class="copy" id="copyBtn" type="button">コピー</button></dd>
+    <dt>メールアドレス</dt><dd><button class="mailcp" id="mailBtn1" type="button" data-copy="sanada@o-gu.co.jp"><span>sanada@o-gu.co.jp</span><em>クリックでコピー</em></button></dd>
   </dl>
 
   <section class="route">
@@ -206,7 +212,7 @@ button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <article class="step">
     <div class="step-head"><div class="num">3</div><h2>メールアドレスを入れ、アクセスの種類を選ぶ</h2></div>
     <ul>
-      <li>メールアドレスの欄に <span class="hl">sanada@o-gu.co.jp</span> を入れます（上のコピーボタンが使えます）。</li>
+      <li>メールアドレスの欄に、下のアドレスを貼り付けます（押すとコピーされます）。<br><button class="mailcp" id="mailBtn2" type="button" data-copy="sanada@o-gu.co.jp"><span>sanada@o-gu.co.jp</span><em>クリックでコピー</em></button></li>
       <li>アクセスの種類は、フルアクセスではない方（<span class="hl">一部アクセス・基本アクセス</span>など）で大丈夫です。広告の操作は次の手順4で広告アカウントごとに許可します。</li>
       <li>「次へ」を押します。</li>
     </ul>
@@ -251,10 +257,18 @@ button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 
 <script>
-document.getElementById('copyBtn').addEventListener('click', function(){
-  var t=document.getElementById('mail').textContent, b=this;
-  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました';}
-  try{navigator.clipboard.writeText(t).then(function(){b.textContent='コピーしました';},sel);}catch(e){sel();}
-  setTimeout(function(){b.textContent='コピー';},2000);
+document.querySelectorAll('.mailcp').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t=b.getAttribute('data-copy'), em=b.querySelector('em'), sp=b.querySelector('span');
+    function ok(){b.classList.add('done');em.textContent='コピーしました';}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var r=false;try{r=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);
+      if(r){ok();}else{var rg=document.createRange();rg.selectNodeContents(sp);var s=getSelection();s.removeAllRanges();s.addRange(rg);em.textContent='選択しました（Ctrl+Cでコピー）';}
+    }
+    try{navigator.clipboard.writeText(t).then(ok,fallback);}catch(e){fallback();}
+    setTimeout(function(){b.classList.remove('done');em.textContent='クリックでコピー';},2500);
+  });
 });
 </script>
