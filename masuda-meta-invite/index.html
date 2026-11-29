@@ -1,0 +1,260 @@
+<title>ビジネスポートフォリオ招待手順</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* Layout: 1カラムの手順書。各ステップ＝説明＋実際の画面に似せた図解 */
+:root{
+  --bg:#f5f7fa; --paper:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#dfe4ea;
+  --accent:#1f6feb; --accent-soft:#e6efff; --mark:#ff8a00;
+  --screen:#eef1f5; --side:#e3e8ee;
+  /* 画面の図解の色（実画面に合わせて両テーマ共通の明るい画面にする） */
+  --m-bg:#f0f2f5; --m-paper:#ffffff; --m-fg:#1c1e21; --m-muted:#65676b; --m-line:#dadde1;
+  --m-top:#4b4f56; --m-blue:#0866ff; --m-dark:#2b3440; --m-pattern:#4a5260;
+  --f-head:"M PLUS 1p","Noto Sans JP",system-ui,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --paper:#1a212a; --fg:#e6ebf1; --muted:#9aa7b5; --line:#2c3642;
+  --accent:#5c9cff; --accent-soft:#1d2c45; --mark:#ffa53d;
+  --screen:#222b35; --side:#2a3440; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --paper:#1a212a; --fg:#e6ebf1; --muted:#9aa7b5; --line:#2c3642;
+  --accent:#5c9cff; --accent-soft:#1d2c45; --mark:#ffa53d;
+  --screen:#222b35; --side:#2a3440; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.8}
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;line-height:1.4;margin:0}
+h1{font-size:1.75rem}
+h2{font-size:1.25rem}
+p{margin:0}
+.lead{color:var(--muted)}
+.target{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.target dt{color:var(--muted);font-size:.85rem}
+.target dd{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.copy{font:inherit;font-size:.8rem;font-weight:500;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:2px 12px;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.route{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.route b{font-family:var(--f-head);color:var(--accent);font-size:1.05rem}
+.go{display:inline-block;align-self:flex-start;max-width:100%;overflow-wrap:anywhere;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:8px 16px}
+.go:hover{opacity:.9}.go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.step-head{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-head);display:grid;place-items:center;font-size:1rem}
+.step ul{margin:0;padding-left:1.2em}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--mark) 35%,transparent) 60%);font-weight:700}
+.note{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+
+/* ===== 実画面に似せた図解 ===== */
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--m-bg);color:var(--m-fg);font-size:12px;line-height:1.5;position:relative}
+.shot-scroll{overflow-x:auto}
+.addr{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid var(--m-line);padding:6px 10px;color:#3c4043}
+.addr .pill-url{flex:1;min-width:0;background:#f1f3f4;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 注目の印 */
+.target-mark{outline:3px solid var(--mark);outline-offset:2px;border-radius:8px;position:relative}
+.tag{position:absolute;background:var(--mark);color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* 画面1：ビジネスを選択 */
+.bm-top{background:var(--m-top);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:14px}
+.bm-top .menu{font-size:16px}
+.bm-top .search{margin-left:auto;background:#fff;color:#999;border-radius:4px;padding:3px 10px;width:160px;max-width:30%}
+.bm-body{padding:18px 14px;min-width:560px}
+.bm-card{background:#fff;border:1px solid var(--m-line);border-radius:4px;max-width:620px;margin:0 auto;padding:16px}
+.bm-card h3{margin:0 0 10px;font-size:17px;font-family:var(--f-body)}
+.bm-filter{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--m-line);padding-bottom:14px;margin-bottom:14px}
+.bm-filter .f{border:1px solid var(--m-line);border-radius:4px;padding:5px 10px;color:#999;width:200px}
+.bm-filter .mk{background:#9cc3ff;color:#fff;border-radius:4px;padding:5px 12px;font-weight:700}
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.biz{border:1px solid var(--m-line);border-radius:3px;overflow:visible;background:#fff}
+.biz .pat{height:44px;background-color:var(--m-pattern);background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px),radial-gradient(rgba(255,255,255,.12) 1.5px,transparent 2px);background-size:26px 22px,26px 22px;background-position:0 0,13px 11px}
+.biz .info{display:flex;gap:10px;align-items:center;padding:10px}
+.biz .ic{width:40px;height:40px;flex:none;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.biz .nm{font-weight:700;font-size:12.5px}
+.biz .meta{color:var(--m-muted);font-size:11px}
+.biz.pick{outline:3px solid var(--mark);outline-offset:3px}
+
+/* 画面2：設定 → ユーザー */
+.st{display:grid;grid-template-columns:44px 210px 1fr;min-width:700px;background:linear-gradient(120deg,#eef3fb,#f7f1f6)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 0;color:#444}
+.rail .r{width:22px;height:22px;border-radius:6px;background:#d8dde5}
+.rail .r.biz-ic{background:#cf8fd6;color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px}
+.rail .r.gear{background:var(--m-dark)}
+.stside{padding:12px 8px}
+.st-title{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.st-title .t{font-size:17px;font-weight:700}
+.st-title .b{display:flex;align-items:center;gap:8px}
+.st-title .bi{width:30px;height:30px;border-radius:4px;background:#cf8fd6;color:#fff;font-weight:800;display:grid;place-items:center}
+.st-title .bn{font-weight:700;font-size:12.5px;line-height:1.3}
+.st-title .bn small{display:block;font-weight:400;color:var(--m-muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .g{font-weight:700;padding:6px 10px;display:flex;justify-content:space-between}
+.nav .s{padding:5px 10px 5px 26px;color:#333;border-radius:6px}
+.nav .s.on{background:var(--m-dark);color:#fff;font-weight:700}
+.stmain{background:#fff;margin:44px 12px 12px 0;border-radius:6px;padding:12px;min-width:0}
+.um-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.um-head .h{font-size:16px;font-weight:700;margin-right:6px}
+.um-head .srch{flex:1;border:1px solid var(--m-line);border-radius:6px;padding:5px 10px;color:#999;min-width:80px;white-space:nowrap;overflow:hidden}
+.um-head .ob{border:1px solid var(--m-line);border-radius:6px;padding:5px 10px;white-space:nowrap}
+.um-head .inv{background:var(--m-blue);color:#fff;border-radius:6px;padding:6px 12px;font-weight:700;white-space:nowrap;position:relative}
+.um-table{margin-top:12px;border-top:1px solid var(--m-line)}
+.um-row{display:grid;grid-template-columns:1.6fr 1.3fr 1fr;gap:8px;padding:10px 4px;border-bottom:1px solid var(--m-line);align-items:center}
+.um-row.th{font-weight:700;color:#333}
+.um-row small{display:block;color:var(--m-muted)}
+.badge{display:inline-block;font-size:10.5px;border-radius:999px;padding:0 8px;font-weight:700}
+.badge.g{background:#e3f3e6;color:#2a7a3b}
+
+/* 小さい図（招待の入力など） */
+.mini{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--m-bg);color:var(--m-fg);font-size:12.5px}
+.mini .bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--m-line);padding:8px 12px;font-weight:700}
+.mini .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.lbl{color:var(--m-muted);font-size:11.5px}
+.field{background:#fff;border:1px solid var(--m-line);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
+.radio,.chk{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--m-line);border-radius:6px;padding:6px 10px}
+.radio i{width:13px;height:13px;border-radius:50%;border:2px solid #8a8d91;flex:none}
+.radio.on i{border-color:var(--m-blue);background:radial-gradient(var(--m-blue) 45%,transparent 50%)}
+.chk i{width:13px;height:13px;border-radius:3px;border:2px solid #8a8d91;flex:none}
+.chk.on i{border-color:var(--m-blue);background:var(--m-blue)}
+.mbtn{align-self:flex-end;background:var(--m-blue);color:#fff;border-radius:6px;padding:5px 14px;font-weight:700}
+.split{display:grid;grid-template-columns:140px 1fr}
+.split .l{background:#fff;border-right:1px solid var(--m-line);padding:10px 8px;display:flex;flex-direction:column;gap:4px}
+.split .l span{padding:4px 8px;border-radius:6px;color:#444}
+.split .l span.on{background:#e7f0ff;color:var(--m-blue);font-weight:700}
+.pick2{outline:3px solid var(--mark);outline-offset:1px}
+@media (max-width:480px){.split{grid-template-columns:110px 1fr}}
+@media (prefers-reduced-motion:no-preference){.tag{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>ビジネスポートフォリオへの招待手順</h1>
+    <p class="lead">Meta（Facebook）のビジネスポートフォリオに、代理で広告を操作するアカウントを招待する手順です。所要時間は3分ほどです。パソコンでの操作をおすすめします。</p>
+  </header>
+
+  <dl class="target">
+    <dt>招待する人</dt><dd>真田一功</dd>
+    <dt>メールアドレス</dt><dd><span id="mail">sanada@o-gu.co.jp</span><button class="copy" id="copyBtn" type="button">コピー</button></dd>
+  </dl>
+
+  <section class="route">
+    <b>まずはビジネスマネージャを開きます</b>
+    <p>下のリンクをクリックすると、ビジネスマネージャが開きます。そこから入れます。</p>
+    <a class="go" href="https://business.facebook.com/settings" target="_blank" rel="noopener">https://business.facebook.com/settings</a>
+  </section>
+
+  <article class="step">
+    <div class="step-head"><div class="num">1</div><h2>「増田和彦」のビジネスを選ぶ</h2></div>
+    <p>「ビジネスを選択」という画面が出たら、<span class="hl">増田和彦</span>の名前のビジネスをクリックします。並んでいる数や名前は人によって違います。この画面が出ずに次の画面が開いた場合は、そのまま手順2へ進んでください。</p>
+    <div class="shot" aria-label="ビジネスを選択の画面の図">
+      <div class="shot-scroll">
+        <div class="addr"><span>←</span><span>→</span><span>⟳</span><span class="pill-url">business.facebook.com/select/?next=https%3A%2F%2Fbusiness.facebook.com%2Fsettings</span></div>
+        <div class="bm-top"><span class="menu">☰</span><span>ビジネスマネージャ</span><span class="search">検索</span></div>
+        <div class="bm-body">
+          <div class="bm-card">
+            <h3>ビジネスを選択</h3>
+            <div class="bm-filter"><span class="f">🔍 ビジネスをフィルター</span><span class="mk">⊕ ビジネスを作成</span></div>
+            <div class="biz-grid">
+              <div class="biz pick" style="position:relative"><span class="tag" style="top:-12px;right:10px">ここをクリック</span><div class="pat"></div><div class="info"><div class="ic" style="background:#4a90e2">増</div><div><div class="nm">増田和彦</div><div class="meta">広告アカウント2件・ページ2件・3人</div></div></div></div>
+              <div class="biz"><div class="pat"></div><div class="info"><div class="ic" style="background:#f6c34a;color:#8a5a00">S</div><div><div class="nm">Sample Shop</div><div class="meta">広告アカウント1件・ページ1件・2人</div></div></div></div>
+              <div class="biz"><div class="pat"></div><div class="info"><div class="ic" style="background:#d9dde3;color:#fff">▢</div><div><div class="nm">○○○ business</div><div class="meta">広告アカウント0件・ページ1件・1人</div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">2</div><h2>「ユーザー」を開き、「＋ユーザーを招待」を押す</h2></div>
+    <p>設定の画面が開きます。左のメニューの<span class="hl">ユーザー</span>の中の<span class="hl">ユーザー</span>を押し、右上の青いボタン<span class="hl">＋ユーザーを招待</span>を押します。</p>
+    <div class="shot" aria-label="設定のユーザー画面の図">
+      <div class="shot-scroll">
+        <div class="addr"><span>←</span><span>→</span><span>⟳</span><span class="pill-url">business.facebook.com/latest/settings/business_users/?business_id=…</span></div>
+        <div class="st">
+          <div class="rail"><span class="r" style="background:none;font-weight:800;color:#0866ff">∞</span><span class="r" style="background:none">☰</span><span class="r biz-ic">増</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r gear"></span></div>
+          <div class="stside">
+            <div class="st-title"><span class="t">設定</span><span class="b"><span class="bi">増</span><span class="bn">増田和彦<small>ビジネスポートフォリオ</small></span></span></div>
+            <div class="nav">
+              <span class="g">ビジネス情報</span>
+              <span class="g">ユーザー <span>︿</span></span>
+              <span class="s on target-mark" style="position:relative">ユーザー<span class="tag" style="top:-12px;right:-6px">① ここ</span></span>
+              <span class="s">パートナー</span>
+              <span class="s">システムユーザー</span>
+              <span class="g">アカウント <span>︿</span></span>
+              <span class="s">ページ</span>
+              <span class="s">広告アカウント</span>
+              <span class="s">Instagramアカウント</span>
+              <span class="g">データソース <span>﹀</span></span>
+            </div>
+          </div>
+          <div class="stmain">
+            <div class="um-head">
+              <span class="h">ユーザー</span>
+              <span class="srch">🔍 名前、ID、またはメールアドレスで検索</span>
+              <span class="ob">フィルター</span>
+              <span class="inv target-mark">＋ ユーザーを招待<span class="tag" style="top:-26px;right:0">② これを押す</span></span>
+            </div>
+            <div class="um-table">
+              <div class="um-row th"><span>名前</span><span>ビジネスポートフォリオへのアクセス</span><span>前回のオンライン</span></div>
+              <div class="um-row"><span>増田 和彦さん(あなた)</span><span>フルアクセス許可<small>すべて</small></span><span>2026/11/29<br><span class="badge g">アクティブ</span></span></div>
+              <div class="um-row"><span>（ほかのメンバー）</span><span>フルアクセス許可<small>すべて</small></span><span><small>—</small></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">3</div><h2>メールアドレスを入れ、アクセスの種類を選ぶ</h2></div>
+    <ul>
+      <li>メールアドレスの欄に <span class="hl">sanada@o-gu.co.jp</span> を入れます（上のコピーボタンが使えます）。</li>
+      <li>アクセスの種類は、フルアクセスではない方（<span class="hl">一部アクセス・基本アクセス</span>など）で大丈夫です。広告の操作は次の手順4で広告アカウントごとに許可します。</li>
+      <li>「次へ」を押します。</li>
+    </ul>
+    <div class="mini" aria-hidden="true">
+      <div class="bar"><span>ユーザーを招待</span><span>×</span></div>
+      <div class="body">
+        <span class="lbl">メールアドレス</span><div class="field pick2">sanada@o-gu.co.jp</div>
+        <span class="lbl">ビジネスポートフォリオへのアクセス</span>
+        <div class="radio on pick2"><i></i>一部アクセス（基本アクセス）</div>
+        <div class="radio"><i></i>フルアクセス</div>
+        <div class="mbtn">次へ</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">4</div><h2>広告アカウントにチェックし、権限を「全体管理」にする</h2></div>
+    <ul>
+      <li>「アセットを割り当てる」の画面で、種類から<span class="hl">広告アカウント</span>を選び、<span class="hl">「旅費ゼロ生活」仕組み構築</span>にチェックします。</li>
+      <li>権限は<span class="hl">「全体管理」（すべてオン）</span>にしてください。広告の作成・編集・停止・レポートの確認ができるようになります。</li>
+      <li>同じ画面で<span class="hl">Facebookページ</span>と<span class="hl">データセット（ピクセル）</span>も同じように選べると、広告の作り直しや計測の確認までできて助かります。</li>
+    </ul>
+    <div class="mini" aria-hidden="true">
+      <div class="bar"><span>アセットを割り当てる</span><span>×</span></div>
+      <div class="split">
+        <div class="l"><span class="on pick2">広告アカウント</span><span>Facebookページ</span><span>データセット</span><span>Instagram</span></div>
+        <div class="body">
+          <div class="chk on pick2"><i></i>「旅費ゼロ生活」仕組み構築</div>
+          <span class="lbl">権限</span>
+          <div class="radio on pick2"><i></i>全体管理（すべて）</div>
+          <div class="radio"><i></i>一部の権限だけ</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">5</div><h2>「招待を送信」を押す</h2></div>
+    <p>内容を確認して<span class="hl">招待を送信</span>を押せば完了です。</p>
+  </article>
+
+</div>
+
+<script>
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var t=document.getElementById('mail').textContent, b=this;
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました';}
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent='コピーしました';},sel);}catch(e){sel();}
+  setTimeout(function(){b.textContent='コピー';},2000);
+});
+</script>
