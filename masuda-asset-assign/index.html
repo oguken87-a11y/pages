@@ -1,0 +1,334 @@
+<title>アセット割り当て手順</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* Layout: 1カラムの手順書。各ステップ＝説明＋実際の画面に似せた図解 */
+:root{
+  --bg:#f5f7fa; --paper:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#dfe4ea;
+  --accent:#1f6feb; --accent-soft:#e6efff; --mark:#ff8a00; --ok:#1a7f4b; --ok-soft:#e5f5ec;
+  --m-bg:#f0f2f5; --m-fg:#1c1e21; --m-muted:#65676b; --m-line:#dadde1; --m-blue:#0866ff; --m-dark:#2b3440;
+  --f-head:"M PLUS 1p","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --paper:#1a212a; --fg:#e6ebf1; --muted:#9aa7b5; --line:#2c3642;
+  --accent:#5c9cff; --accent-soft:#1d2c45; --mark:#ffa53d; --ok:#4cc488; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --paper:#1a212a; --fg:#e6ebf1; --muted:#9aa7b5; --line:#2c3642;
+  --accent:#5c9cff; --accent-soft:#1d2c45; --mark:#ffa53d; --ok:#4cc488; --ok-soft:#173326; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.8}
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;line-height:1.4;margin:0}
+h1{font-size:1.75rem}
+h2{font-size:1.25rem}
+p{margin:0}
+.part{font-family:var(--f-head);font-size:1.4rem;display:flex;align-items:center;gap:10px;padding-top:8px;border-top:2px solid var(--line)}
+.part i{font-style:normal;background:var(--fg);color:var(--bg);border-radius:8px;padding:0 10px;font-size:1rem}
+.todo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.todo ol{margin:0;padding-left:1.4em}
+.route{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.route b{font-family:var(--f-head);color:var(--accent);font-size:1.05rem}
+.go{display:inline-block;align-self:flex-start;max-width:100%;overflow-wrap:anywhere;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:8px 16px}
+.go:hover{opacity:.9}.go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.step-head{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-head);display:grid;place-items:center;font-size:1rem}
+.step ul{margin:0;padding-left:1.2em}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--mark) 35%,transparent) 60%);font-weight:700}
+.warn{background:color-mix(in srgb,var(--mark) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--mark) 45%,transparent);border-radius:10px;padding:10px 14px;font-size:.93rem}
+.idbox{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.04em;background:var(--accent-soft);border-radius:6px;padding:1px 8px}
+.done{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.done h2{color:var(--ok)}
+.mailcp{font:inherit;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;border:2px solid var(--accent);background:var(--accent-soft);color:var(--fg);border-radius:10px;padding:4px 12px;cursor:pointer;vertical-align:middle}
+.mailcp span{font-weight:700;overflow-wrap:anywhere}
+.mailcp em{font-style:normal;font-size:.78rem;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:0 10px}
+.mailcp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mailcp.ok{border-color:var(--ok)}.mailcp.ok em{background:var(--ok)}
+
+/* ===== 画面の図解（実画面に合わせて明るい画面で固定） ===== */
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--m-bg);color:var(--m-fg);font-size:12px;line-height:1.5}
+.shot-scroll{overflow-x:auto}
+.addr{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid var(--m-line);padding:6px 10px;color:#3c4043}
+.addr .u{flex:1;min-width:0;background:#f1f3f4;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{outline:3px solid var(--mark);outline-offset:2px;border-radius:6px;position:relative}
+.tag{position:absolute;background:var(--mark);color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.st{display:grid;grid-template-columns:44px 200px 1fr;min-width:720px;background:linear-gradient(120deg,#eef3fb,#f7f1f6)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 0}
+.rail .r{width:22px;height:22px;border-radius:6px;background:#d8dde5}
+.rail .bi{background:#4a90e2;color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px}
+.rail .gear{background:var(--m-dark)}
+.side{padding:12px 8px}
+.ttl{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.ttl .t{font-size:17px;font-weight:700}
+.ttl .b{display:flex;align-items:center;gap:8px}
+.ttl .ic{width:30px;height:30px;border-radius:4px;background:#4a90e2;color:#fff;font-weight:800;display:grid;place-items:center}
+.ttl .bn{font-weight:700;font-size:12.5px;line-height:1.3}
+.ttl .bn small{display:block;font-weight:400;color:var(--m-muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .g{font-weight:700;padding:6px 10px;display:flex;justify-content:space-between}
+.nav .s{padding:5px 10px 5px 26px;color:#333;border-radius:6px}
+.nav .s.on{background:var(--m-dark);color:#fff;font-weight:700}
+.main{background:#fff;margin:44px 12px 12px 0;border-radius:6px;display:grid;grid-template-columns:200px 1fr;min-width:0;overflow:visible}
+.list{border-right:1px solid var(--m-line);padding:10px;display:flex;flex-direction:column;gap:6px}
+.list .h{font-weight:700;font-size:14px}
+.list .srch{border:1px solid var(--m-line);border-radius:6px;padding:4px 8px;color:#999}
+.list .it{padding:6px 8px;border-radius:6px;display:flex;gap:8px;align-items:center}
+.list .it.on{background:#e7f0ff;font-weight:700}
+.av{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+.blur{filter:blur(3px);user-select:none}
+.det{padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.det .top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.det .name{font-weight:700;font-size:14px}
+.det .id{color:var(--m-muted)}
+.tabs{display:flex;gap:16px;border-bottom:1px solid var(--m-line)}
+.tabs span{padding:4px 0;color:var(--m-muted)}
+.tabs span.on{color:var(--m-blue);border-bottom:2px solid var(--m-blue);font-weight:700}
+.bbtn{background:var(--m-blue);color:#fff;border-radius:6px;padding:5px 12px;font-weight:700;white-space:nowrap}
+.gbtn{border:1px solid var(--m-line);border-radius:6px;padding:5px 12px;white-space:nowrap;background:#fff}
+.prow{display:flex;justify-content:space-between;gap:8px;padding:6px 4px;border-bottom:1px solid var(--m-line)}
+.prow small{color:var(--m-muted)}
+/* ダイアログ */
+.dlg{background:rgba(0,0,0,.35);padding:22px 14px;display:grid;place-items:center}
+.dlgbox{background:#fff;border-radius:10px;width:100%;max-width:560px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.dlgbox .hd{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--m-line);font-weight:700;font-size:14px}
+.dlgbox .bd{display:grid;grid-template-columns:1fr 1fr;min-height:180px}
+@media (max-width:520px){.dlgbox .bd{grid-template-columns:1fr}}
+.dlgbox .col{padding:12px;display:flex;flex-direction:column;gap:8px}
+.dlgbox .col+.col{border-left:1px solid var(--m-line)}
+.dlgbox .ft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--m-line)}
+.lbl{color:var(--m-muted);font-size:11.5px}
+.chk{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px}
+.chk i{width:13px;height:13px;border-radius:3px;border:2px solid #8a8d91;flex:none}
+.chk.on i{border-color:var(--m-blue);background:var(--m-blue)}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:6px}
+.tg b{font-weight:700}
+.tg small{display:block;color:var(--m-muted);font-weight:400}
+.sw{width:30px;height:16px;border-radius:999px;background:#c9ccd1;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.sw.on{background:var(--m-blue)}.sw.on::after{left:16px}
+@media (prefers-reduced-motion:no-preference){.tag{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>アセット割り当て手順</h1>
+  </header>
+
+  <section class="todo">
+    <b>お願いしたいのは、次の2つの割り当てです</b>
+    <ol>
+      <li>Instagramアカウント<span class="hl">「salaryman_hotelog」</span>を、真田一功に割り当てる（広告を作成できる権限）</li>
+      <li>データセット<span class="hl">「飛行機タダ乗りラボ ピクセル」</span>（ID：<span class="idbox">1541873331309066</span>）を、真田一功に割り当てる</li>
+    </ol>
+    <p>割り当てる相手：真田一功 <button class="mailcp" type="button" id="mail1" data-copy="sanada@o-gu.co.jp"><span>sanada@o-gu.co.jp</span><em>クリックでコピー</em></button></p>
+    <div class="warn">この2つは、スマホのMeta Business Suiteアプリでは割り当てができません。<b>パソコン</b>で操作してください。割り当て以外の設定は変更する必要はありません。</div>
+  </section>
+
+  <section class="route">
+    <b>まずはビジネスマネージャを開きます</b>
+    <p>下のリンクをクリックすると、ビジネスマネージャが開きます。「ビジネスを選択」の画面が出たら、<span class="hl">増田和彦</span>を選んでください。</p>
+    <a class="go" href="https://business.facebook.com/settings" target="_blank" rel="noopener">https://business.facebook.com/settings</a>
+  </section>
+
+  <!-- ===== ① Instagram ===== -->
+  <div class="part"><i>①</i>Instagramアカウントの割り当て</div>
+
+  <article class="step">
+    <div class="step-head"><div class="num">1</div><h2>「Instagramアカウント」を開き、「salaryman_hotelog」を選ぶ</h2></div>
+    <p>左のメニューの<span class="hl">アカウント</span>の中の<span class="hl">Instagramアカウント</span>を押し、一覧から<span class="hl">salaryman_hotelog</span>を選びます。</p>
+    <div class="shot"><div class="shot-scroll">
+      <div class="addr"><span>←</span><span>→</span><span>⟳</span><span class="u">business.facebook.com/latest/settings/instagram_account_v2/?business_id=…</span></div>
+      <div class="st">
+        <div class="rail"><span class="r" style="background:none;font-weight:800;color:#0866ff">∞</span><span class="r" style="background:none">☰</span><span class="r bi">増</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r gear"></span></div>
+        <div class="side">
+          <div class="ttl"><span class="t">設定</span><span class="b"><span class="ic">増</span><span class="bn">増田和彦<small>ビジネスポートフォリオ</small></span></span></div>
+          <div class="nav">
+            <span class="g">ビジネス情報</span>
+            <span class="g">ユーザー <span>﹀</span></span>
+            <span class="g">アカウント <span>︿</span></span>
+            <span class="s">ページ</span>
+            <span class="s">広告アカウント</span>
+            <span class="s">ビジネスアセットグループ</span>
+            <span class="s on mk">Instagramアカウント<span class="tag" style="top:-14px;right:-8px">① ここ</span></span>
+            <span class="s">WhatsAppアカウント</span>
+            <span class="g">データソース <span>﹀</span></span>
+          </div>
+        </div>
+        <div class="main">
+          <div class="list">
+            <span class="h">Instagramアカウント</span>
+            <span class="srch">🔍 名前またはIDで検索</span>
+            <span class="it on mk"><span class="av" style="background:#d6249f">s</span>salaryman_hotelog<span class="tag" style="top:-14px;right:-6px">② 選ぶ</span></span>
+            <span class="it"><span class="av" style="background:#999">・</span><span class="blur">other_account</span></span>
+          </div>
+          <div class="det">
+            <div class="top"><span><span class="name">salaryman_hotelog</span><br><span class="id">ID：…</span></span></div>
+            <div class="tabs"><span class="on">ユーザー</span><span>パートナー</span><span>連携アセット</span></div>
+            <div class="prow"><span>増田 和彦</span><small>全体管理</small></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">2</div><h2>「人を割り当てる」を押す</h2></div>
+    <p>右側に「salaryman_hotelog」の画面が出ます。<span class="hl">ユーザー</span>のタブで、<span class="hl">人を割り当てる</span>（「アクセスを割り当て」と出る場合もあります）を押します。</p>
+    <div class="shot"><div class="shot-scroll">
+      <div class="st" style="grid-template-columns:1fr;min-width:520px">
+        <div class="main" style="margin:12px;grid-template-columns:1fr">
+          <div class="det">
+            <div class="top"><span><span class="name">salaryman_hotelog</span><br><span class="id">Instagramアカウント</span></span><span class="bbtn mk">＋ 人を割り当てる<span class="tag" style="top:-26px;right:0">これを押す</span></span></div>
+            <div class="tabs"><span class="on">ユーザー</span><span>パートナー</span><span>連携アセット</span></div>
+            <div class="prow"><span>増田 和彦</span><small>全体管理</small></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">3</div><h2>真田一功を選び、「広告」の権限をオンにする</h2></div>
+    <ul>
+      <li>左側の一覧で<span class="hl">真田 一功</span>にチェックを入れます。</li>
+      <li>右側の権限で、<span class="hl">広告</span>（広告の作成・管理）をオンにします。ほかの権限はオフのままで大丈夫です。</li>
+      <li><span class="hl">割り当て</span>（「アクセスを割り当て」「保存」の場合もあります）を押します。</li>
+    </ul>
+    <div class="shot"><div class="shot-scroll">
+      <div class="dlg" style="min-width:520px">
+        <div class="dlgbox">
+          <div class="hd"><span>salaryman_hotelog にアクセスを割り当てる</span><span>×</span></div>
+          <div class="bd">
+            <div class="col">
+              <span class="lbl">ユーザーを選択</span>
+              <span class="chk on mk"><i></i>真田 一功<span class="tag" style="top:-14px;right:-6px">① チェック</span></span>
+              <span class="chk"><i></i><span class="blur">ほかのメンバー</span></span>
+            </div>
+            <div class="col">
+              <span class="lbl">権限</span>
+              <span class="tg"><span><b>コンテンツ</b><small>投稿・ストーリーズの作成</small></span><span class="sw"></span></span>
+              <span class="tg"><span><b>メッセージ</b></span><span class="sw"></span></span>
+              <span class="tg mk"><span><b>広告</b><small>広告の作成・管理</small></span><span class="sw on"></span><span class="tag" style="top:-14px;right:-6px">② オン</span></span>
+              <span class="tg"><span><b>インサイト</b></span><span class="sw"></span></span>
+            </div>
+          </div>
+          <div class="ft"><span class="gbtn">キャンセル</span><span class="bbtn mk">割り当て<span class="tag" style="top:-26px;right:0">③ 押す</span></span></div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ===== ② データセット ===== -->
+  <div class="part"><i>②</i>データセットの割り当て</div>
+
+  <article class="step">
+    <div class="step-head"><div class="num">4</div><h2>「データセット」を開き、IDを確かめて選ぶ</h2></div>
+    <p>左のメニューの<span class="hl">データソース</span>の中の<span class="hl">データセット</span>を押し、<span class="hl">飛行機タダ乗りラボ ピクセル</span>を選びます。</p>
+    <div class="warn">似た名前のデータセットがある場合があります。選んだあと、右側に出る<b>ID が <span class="idbox">1541873331309066</span></b> であることを必ず確かめてください。</div>
+    <div class="shot"><div class="shot-scroll">
+      <div class="addr"><span>←</span><span>→</span><span>⟳</span><span class="u">business.facebook.com/latest/settings/events_dataset_and_pixel/?business_id=…</span></div>
+      <div class="st">
+        <div class="rail"><span class="r" style="background:none;font-weight:800;color:#0866ff">∞</span><span class="r" style="background:none">☰</span><span class="r bi">増</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r gear"></span></div>
+        <div class="side">
+          <div class="ttl"><span class="t">設定</span><span class="b"><span class="ic">増</span><span class="bn">増田和彦<small>ビジネスポートフォリオ</small></span></span></div>
+          <div class="nav">
+            <span class="g">ビジネス情報</span>
+            <span class="g">ユーザー <span>﹀</span></span>
+            <span class="g">アカウント <span>﹀</span></span>
+            <span class="g">データソース <span>︿</span></span>
+            <span class="s on mk">データセット<span class="tag" style="top:-14px;right:-8px">① ここ</span></span>
+            <span class="s">カタログ</span>
+            <span class="s">オフラインイベントセット</span>
+            <span class="s">ドメイン</span>
+          </div>
+        </div>
+        <div class="main">
+          <div class="list">
+            <span class="h">データセット</span>
+            <span class="srch">🔍 名前またはIDで検索</span>
+            <span class="it on mk">飛行機タダ乗りラボ ピクセル<span class="tag" style="top:-14px;right:-6px">② 選ぶ</span></span>
+            <span class="it"><span class="blur">ほかのデータセット</span></span>
+          </div>
+          <div class="det">
+            <div class="top"><span><span class="name">飛行機タダ乗りラボ ピクセル</span><br><span class="id mk" style="display:inline-block;padding:0 4px">ID：1541873331309066<span class="tag" style="top:-14px;left:100%;margin-left:6px">③ IDを確認</span></span></span></div>
+            <div class="tabs"><span class="on">ユーザー</span><span>パートナー</span><span>連携アセット</span></div>
+            <div class="prow"><span>増田 和彦</span><small>全体管理</small></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="step">
+    <div class="step-head"><div class="num">5</div><h2>「人を割り当てる」を押し、真田一功に「全体管理」を付ける</h2></div>
+    <ul>
+      <li>右上の<span class="hl">人を割り当てる</span>（「アクセスを割り当て」の場合もあります）を押します。</li>
+      <li>左側の一覧で<span class="hl">真田 一功</span>にチェックを入れます。</li>
+      <li>右側の権限で、<span class="hl">データセットを管理（全体管理）</span>をオンにします。</li>
+      <li><span class="hl">割り当て</span>を押します。</li>
+    </ul>
+    <div class="shot"><div class="shot-scroll">
+      <div class="dlg" style="min-width:520px">
+        <div class="dlgbox">
+          <div class="hd"><span>飛行機タダ乗りラボ ピクセル にアクセスを割り当てる</span><span>×</span></div>
+          <div class="bd">
+            <div class="col">
+              <span class="lbl">ユーザーを選択</span>
+              <span class="chk on mk"><i></i>真田 一功<span class="tag" style="top:-14px;right:-6px">① チェック</span></span>
+              <span class="chk"><i></i><span class="blur">ほかのメンバー</span></span>
+            </div>
+            <div class="col">
+              <span class="lbl">権限</span>
+              <span class="tg"><span><b>データセットを使用</b><small>見る・使うだけ</small></span><span class="sw"></span></span>
+              <span class="tg mk"><span><b>データセットを管理</b><small>全体管理</small></span><span class="sw on"></span><span class="tag" style="top:-14px;right:-6px">② オン</span></span>
+            </div>
+          </div>
+          <div class="ft"><span class="gbtn">キャンセル</span><span class="bbtn mk">割り当て<span class="tag" style="top:-26px;right:0">③ 押す</span></span></div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ===== ③ 確認 ===== -->
+  <div class="part"><i>③</i>終わったかの確認</div>
+
+  <article class="step">
+    <div class="step-head"><div class="num">6</div><h2>真田一功に2つが入っているか見る</h2></div>
+    <p>左のメニューの<span class="hl">ユーザー</span>→<span class="hl">ユーザー</span>を押し、一覧の<span class="hl">真田 一功</span>の「詳細」を開きます。「割り当てられたアセット」に、次の2つが出ていれば完了です。</p>
+    <div class="shot"><div class="shot-scroll">
+      <div class="st" style="grid-template-columns:1fr;min-width:520px">
+        <div class="main" style="margin:12px;grid-template-columns:1fr">
+          <div class="det">
+            <div class="top"><span><span class="name">真田 一功</span><br><span class="id">sanada@o-gu.co.jp</span></span><span class="gbtn">詳細</span></div>
+            <div class="tabs"><span class="on">割り当てられたアセット</span><span>ビジネスポートフォリオへのアクセス</span></div>
+            <div class="prow"><span>サラリーマン複業総研<br><small>Facebookページ</small></span><small>フルアクセス</small></div>
+            <div class="prow mk" style="margin-top:4px"><span>salaryman_hotelog<br><small>Instagramアカウント</small></span><small>広告</small><span class="tag" style="top:-14px;right:-6px">入っていればOK</span></div>
+            <div class="prow mk" style="margin-top:10px"><span>飛行機タダ乗りラボ ピクセル<br><small>データセット・ID 1541873331309066</small></span><small>管理</small><span class="tag" style="top:-14px;right:-6px">入っていればOK</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <section class="done">
+    <h2>これで完了です</h2>
+    <p>「割り当てられたアセット」に、Instagramアカウント「salaryman_hotelog」とデータセット「飛行機タダ乗りラボ ピクセル」の2つが出ていれば、作業は終わりです。ありがとうございました。</p>
+  </section>
+</div>
+
+<script>
+document.querySelectorAll('.mailcp').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t=b.getAttribute('data-copy'), em=b.querySelector('em'), sp=b.querySelector('span');
+    function ok(){b.classList.add('ok');em.textContent='コピーしました';}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var r=false;try{r=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);
+      if(r){ok();}else{var rg=document.createRange();rg.selectNodeContents(sp);var s=getSelection();s.removeAllRanges();s.addRange(rg);em.textContent='選択しました（Ctrl+Cでコピー）';}
+    }
+    try{navigator.clipboard.writeText(t).then(ok,fallback);}catch(e){fallback();}
+    setTimeout(function(){b.classList.remove('ok');em.textContent='クリックでコピー';},2500);
+  });
+});
+</script>
