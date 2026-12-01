@@ -23,7 +23,12 @@
   .total td{background:var(--note);font-weight:700}
   .note{color:var(--sub);font-size:14px;margin:4px 0 0}
   .summary{background:var(--note);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 8px}
-  @media (max-width:720px){td.name,th{white-space:normal}}
+  @media (max-width:720px){
+    .wrap{padding:20px 12px 48px}
+    body{font-size:15px}
+    th,td,td.name,td.num{white-space:normal;padding:8px}
+    table{display:block;overflow-x:auto}
+  }
 </style>
 </head>
 <body>
