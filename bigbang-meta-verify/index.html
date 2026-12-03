@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Meta広告 組織の認証 手順書</title>
+<link rel="icon" href="data:,">
 <style>
   :root {
     --text: #1f2933;
@@ -100,8 +101,19 @@
     line-height: 32px;
   }
   ol.steps.unverified > li::before { background: #8a96a0; }
-  ol.steps.unverified { counter-reset: step 6; }
-  ol.steps.cont { counter-reset: step 3; }
+  ol.steps.unverified { counter-reset: step 3; }
+  .btn-wrap { text-align: center; margin: 16px 0; }
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .btn:hover { opacity: 0.9; }
+  .box-note ol.steps > li { padding-top: 8px; padding-bottom: 8px; }
   .tag {
     display: inline-block;
     font-size: 0.8rem;
@@ -289,7 +301,19 @@
 <h1>Meta広告「組織を認証」の手順書</h1>
 <p class="meta-line">ビッグバン株式会社 様向け ／ 作成日 2026-12-01</p>
 
-<h2>1. 「組織を認証（推奨）」を選択</h2>
+<h2>1. 広告マネージャーに入る</h2>
+<p>下のボタンを押すと、ビッグバン株式会社様の広告アカウントの広告マネージャーが開きます。</p>
+<p class="btn-wrap"><a class="btn" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2160505831230587&amp;business_id=644269233327989" target="_blank" rel="noopener">広告マネージャーを開く</a></p>
+<p>開いたら、画面上部の広告アカウント名が「ビッグバン株式会社様_起業塾ファネル_小倉担当」になっていることを確かめます。違うときは、その名前を押して一覧から選びます。</p>
+<div class="box-note">
+  <p><strong>ボタンで開けないとき</strong>（Meta Business Suite から入る方法）</p>
+  <ol class="steps">
+    <li><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite（business.facebook.com）</a>を開きます。左上のビジネス名が「ふくはら しるび」になっていることを確かめます。違うときは、その名前を押して「ふくはら しるび」に切り替えます。</li>
+    <li>左のメニューの <span class="ui">広告マネージャ</span> を押し、出てきた小さなメニューから <span class="ui">キャンペーン</span> を押します。広告マネージャーが別のタブで開きます。</li>
+  </ol>
+</div>
+
+<h2>2. 「組織を認証（推奨）」を選択</h2>
 <p>ダイアログには2つの選択肢があります。</p>
 <table>
   <tr><th>組織を認証（推奨）</th><td>組織の詳細情報を公式記録と照合し、組織のメールアドレスなど直接的なつながりによって、組織との関係を証明する方法です。</td></tr>
@@ -325,7 +349,7 @@
   <li>本人確認を選ぶと、手続きをした個人の名前が広告にひもづき、Meta広告ライブラリ（広告の情報が公開されるMetaの一覧）で公開されることがあります。ダイアログの説明でも、認証のために提供した情報は、広告の掲載中（場合によってはそれ以上の期間）、広告に記載され、Meta広告ライブラリで公開されることがあるとされています。たとえば小倉が本人確認をすると、小倉個人の名前がビッグバン株式会社の広告にひもづくことになります。</li>
 </ul>
 
-<h2>2. 必要なものを用意</h2>
+<h2>3. 必要なものを用意</h2>
 <figure class="fig" aria-label="用意するもののチェック表">
 <p class="fig-title">図2　必要なもののチェック表</p>
 <ul class="checklist">
@@ -341,18 +365,11 @@
   <p>記事によると、Metaはまず公的な記録と自動で照合し、見つからないときだけ書類を求めます。書類は求められなければ出さずに済む場合があります。</p>
 </div>
 
-<h2>3. 手順</h2>
-
-<h3>広告マネージャーに入る</h3>
-<ol class="steps">
-  <li>Meta Business Suite（<a href="https://business.facebook.com/" target="_blank" rel="noopener">business.facebook.com</a>）を開きます。左上のビジネス名が「ふくはら しるび」になっていることを確かめます。違うときは、その名前を押して「ふくはら しるび」に切り替えます。</li>
-  <li>左のメニューの <span class="ui">広告マネージャ</span> を押し、出てきた小さなメニューから <span class="ui">キャンペーン</span> を押します。広告マネージャーが別のタブで開きます。</li>
-  <li>画面上部の広告アカウント名が「ビッグバン株式会社様_起業塾ファネル_小倉担当」になっていることを確かめます。違うときは、その名前を押して一覧から選びます。</li>
-</ol>
+<h2>4. 手順</h2>
 
 <h3>ダイアログを開いて「組織を認証」を選択</h3>
-<ol class="steps cont">
-  <li>広告マネージャーの画面上部の帯「今すぐ始めよう　まもなく認証が必要になる…」にある <span class="ui">認証を開始</span> を押します。
+<ol class="steps">
+  <li>「1. 広告マネージャーに入る」で開いた画面の上部の帯「今すぐ始めよう　まもなく認証が必要になる…」にある <span class="ui">認証を開始</span> を押します。
     <figure class="fig" aria-label="帯の認証を開始ボタンの位置">
       <p class="fig-title">図3　帯の［認証を開始］をクリック（実際の画面・2026-12-01）</p>
       <div class="img-row">
@@ -400,7 +417,7 @@
   <li><strong>審査待ち</strong><br>審査の期間は、記事によって「数日」から「最大14営業日程度」まで差があります。</li>
 </ol>
 
-<h2>4. つまずきやすい所</h2>
+<h2>5. つまずきやすい所</h2>
 <div class="box-warn">
   <p><strong>社名の表記ゆれ</strong>：記事によると、社名の不一致が却下のいちばん多い理由です。「株式会社」まで含めて、登記と一字一句同じにします。</p>
 </div>
