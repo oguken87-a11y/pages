@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>チラシと広告の重なりの試算｜ビッグバン株式会社 補助金広告</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb; --bg:#f7f7f5;
+    --main:#c2410c; --main-soft:#fff3eb; --ad:#1d4ed8; --ad-soft:#eef3ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.8;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+  .eyebrow{font-size:13px;color:var(--sub);letter-spacing:.08em}
+  h1{font-size:26px;line-height:1.5;margin:6px 0 24px}
+  h2{font-size:19px;margin:48px 0 16px;padding-left:12px;border-left:4px solid var(--main)}
+  .hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;text-align:center}
+  .hero .big{font-size:28px;font-weight:700;line-height:1.5}
+  .hero .big em{font-style:normal;color:var(--main)}
+  .hero p{margin:10px 0 0;color:var(--sub);font-size:14px}
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step.ad .num{background:var(--ad)}
+  .step h3{margin:0;font-size:16px}
+  .step p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+  .val{font-size:22px;font-weight:700;white-space:nowrap;text-align:right}
+  .val small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+  .arrow{text-align:center;color:var(--sub);font-size:13px;padding:6px 0}
+  .result{background:var(--main-soft);border:2px solid var(--main)}
+  .result .val{color:var(--main)}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .box.ad{background:var(--ad-soft);border-color:#c7d6fb}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-size:13px;color:var(--sub);font-weight:600}
+  td.r{text-align:right;font-weight:700;white-space:nowrap}
+  ul{margin:8px 0 0;padding-left:1.3em}
+  li{margin:4px 0}
+  .note{font-size:13px;color:var(--sub)}
+  footer{margin-top:48px;font-size:12px;color:var(--sub);text-align:center}
+  @media (max-width:560px){
+    h1{font-size:22px} .hero .big{font-size:22px}
+    .step{grid-template-columns:36px 1fr;}
+    .val{grid-column:2;text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">ビッグバン株式会社様｜小規模事業者持続化補助金 メタ広告</div>
+  <h1>チラシと広告の重なりの試算</h1>
+
+  <div class="hero">
+    <div class="big">チラシと広告の両方を見る方は<br><em>約2,000人</em>の見込みです</div>
+    <p>チラシ36,000部 × メタ広告（認知広告・広告費29万円）の組み合わせ</p>
+  </div>
+
+  <h2>図で見る重なり</h2>
+  <div class="box" style="padding:12px">
+    <svg viewBox="0 0 720 540" width="100%" role="img" aria-label="対象者・広告・チラシの重なりの図" style="display:block;font-family:inherit">
+      <defs>
+        <clipPath id="clipAd"><circle cx="300" cy="270" r="170"/></clipPath>
+      </defs>
+      <!-- 対象全体 -->
+      <circle cx="360" cy="270" r="245" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+      <text x="360" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#374151">対象（40〜64歳の女性）約12〜14万人</text>
+      <text x="360" y="84" text-anchor="middle" font-size="13" fill="#6b7280">広告の地域：御殿場・裾野・沼津・三島・駿東郡</text>
+      <!-- 広告を見る -->
+      <circle cx="300" cy="270" r="170" fill="#dbe6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="235" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">広告を見る</text>
+      <text x="235" y="278" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">約7〜10万人</text>
+      <text x="235" y="302" text-anchor="middle" font-size="13" fill="#1e3a8a">対象の約6〜8割</text>
+      <text x="235" y="322" text-anchor="middle" font-size="13" fill="#1e3a8a">1人 平均約10回</text>
+      <!-- チラシが届く対象者 -->
+      <circle cx="500" cy="285" r="100" fill="#fff3eb" fill-opacity="0.75" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="545" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">チラシが届く対象者</text>
+      <text x="545" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">約1.4万人</text>
+      <!-- チラシを見る -->
+      <circle cx="462" cy="285" r="68" fill="#fdba8c" stroke="#c2410c" stroke-width="2"/>
+      <circle cx="462" cy="285" r="68" fill="#7c3aed" fill-opacity="0.55" clip-path="url(#clipAd)"/>
+      <text x="500" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">チラシを</text>
+      <text x="500" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">見る</text>
+      <text x="500" y="302" text-anchor="middle" font-size="11" fill="#7c2d12">3,000〜</text>
+      <text x="500" y="316" text-anchor="middle" font-size="11" fill="#7c2d12">5,500人</text>
+      <!-- 両方 -->
+      <line x1="432" y1="310" x2="430" y2="440" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="432" cy="310" r="4" fill="#7c3aed"/>
+      <rect x="300" y="440" width="260" height="56" rx="10" fill="#7c3aed"/>
+      <text x="430" y="465" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">両方見る 約2,000人</text>
+      <text x="430" y="486" text-anchor="middle" font-size="12" fill="#ede9fe">（1,000〜3,000人）</text>
+    </svg>
+    <ul class="note" style="margin-top:4px">
+      <li><strong>灰色の円</strong>＝広告の対象全体。<strong>青い円</strong>＝広告を見る人。<strong>点線のオレンジの円</strong>＝チラシが届く対象者。<strong>オレンジの円</strong>＝チラシを見る人。<strong>紫の部分</strong>＝両方見る人。</li>
+      <li>チラシは御殿場・裾野・長泉・三島だけに配るので、チラシの円は灰色の円の一部にだけあります（沼津・清水町・小山町の人には広告だけが届きます）。</li>
+      <li>円の大きさは分かりやすさを優先しており、実際の人数の比率どおりではありません。</li>
+    </ul>
+  </div>
+
+  <h2>数字のまとめ</h2>
+  <div class="box">
+    <table>
+      <tr><th>項目</th><th>内容</th><th style="text-align:right">人数</th></tr>
+      <tr><td>対象の人数</td><td>広告の地域（御殿場・裾野・沼津・三島・駿東郡）の40〜64歳の女性。メタの推定</td><td class="r">約12〜14万人</td></tr>
+      <tr><td>広告を見る人数</td><td>対象の約6〜8割。1人あたり平均約10回</td><td class="r">約7〜10万人</td></tr>
+      <tr><td>チラシ配布人数</td><td>御殿場・裾野・長泉・三島の世帯に配布（全体の約3割の世帯）</td><td class="r">36,000世帯</td></tr>
+      <tr><td>　うち対象者</td><td>配布した世帯にいる40〜64歳の女性</td><td class="r">約1.4万人</td></tr>
+      <tr><td>　うち見る人</td><td>対象者の2〜4割</td><td class="r">約3,000〜5,500人</td></tr>
+      <tr><td><strong>両方見る人</strong></td><td>チラシを見る人の4〜6割</td><td class="r" style="color:var(--main)">約2,000人<br><span style="font-size:12px;font-weight:400;color:var(--sub)">（1,000〜3,000人）</span></td></tr>
+    </table>
+  </div>
+
+  <h2>計算の流れ</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div><h3>チラシ配布地域の対象の方</h3>
+        <p>御殿場市・裾野市・長泉町・三島市（人口約28万人・約12万世帯）の40〜64歳の女性</p></div>
+      <div class="val">約4.7万人</div>
+    </div>
+    <div class="arrow">▼ 36,000部 ÷ 約12万世帯 ＝ 約3割の世帯に届く</div>
+    <div class="step">
+      <div class="num">2</div>
+      <div><h3>チラシが届く方</h3>
+        <p>約4.7万人 × 約3割</p></div>
+      <div class="val">約1.4万人</div>
+    </div>
+    <div class="arrow">▼ 届いたチラシに目を通す方：2〜4割（ポスティングの一般的な目安）</div>
+    <div class="step">
+      <div class="num">3</div>
+      <div><h3>チラシを見る方</h3>
+        <p>約1.4万人 × 2〜4割</p></div>
+      <div class="val">3,000〜5,500人</div>
+    </div>
+    <div class="arrow">▼ そのうち広告でも目にする方：4〜6割（下の「広告の届き方」参照）</div>
+    <div class="step ad result">
+      <div class="num">4</div>
+      <div><h3>チラシと広告の両方を見る方</h3>
+        <p>3,000〜5,500人 × 4〜6割</p></div>
+      <div class="val">約2,000人<small>（1,000〜3,000人）</small></div>
+    </div>
+  </div>
+
+  <h2>広告の届き方（4〜6割の根拠）</h2>
+  <div class="box ad">
+    <table>
+      <tr><th>項目</th><th>内容</th><th style="text-align:right">数字</th></tr>
+      <tr><td>表示単価（1,000回表示あたりの費用）</td><td>認知広告に切り替えた12/5の実績</td><td class="r">327円</td></tr>
+      <tr><td>表示できる回数</td><td>29万円 ÷ 327円 × 1,000</td><td class="r">約89万回</td></tr>
+      <tr><td>広告の対象</td><td>5地域（御殿場・裾野・沼津・三島・駿東郡）の女性40〜64歳。メタの推定</td><td class="r">約12〜14万人</td></tr>
+      <tr><td>実際に広告が届く方</td><td>対象の6〜8割</td><td class="r">約7〜10万人</td></tr>
+      <tr><td>1人あたりの表示回数</td><td>約89万回 ÷ 約7〜10万人（約7週間）</td><td class="r">約10回</td></tr>
+    </table>
+    <ul>
+      <li>狭い地域にたくさん表示できるため、Instagram・Facebookを使っている方には広く、くり返し届きます。</li>
+      <li>40〜64歳の女性のうちInstagram・Facebookを使っている方の割合も考えて、チラシを見た方のうち広告でも目にする方を<strong>4〜6割</strong>としました。</li>
+    </ul>
+  </div>
+
+  <h2>見る側ごとの重なり</h2>
+  <div class="box">
+    <table>
+      <tr><th>見る側</th><th style="text-align:right">両方を見る割合</th></tr>
+      <tr><td>チラシを見た方のうち、広告でも目にする方</td><td class="r">約4〜6割</td></tr>
+      <tr><td>広告を見た方のうち、チラシも見る方</td><td class="r">約2〜3％</td></tr>
+      <tr><td>チラシ配布地域の40〜64歳の女性のうち、両方を見る方</td><td class="r">約2〜6％</td></tr>
+    </table>
+    <p class="note">広告の地域は、チラシを配らない沼津市・清水町・小山町も含むため、広告を見た方から見た割合は小さくなります。</p>
+  </div>
+
+  <h2>前提と注意</h2>
+  <div class="box">
+    <ul>
+      <li>チラシに目を通す割合（2〜4割）と、広告が届く割合（6〜8割・4〜6割）は、業界の一般的な目安を使った推計です。この案件の実際の数字では確かめていません。</li>
+      <li>表示単価327円は12/5の1日分の実績です。配信が進むと変わることがあります。</li>
+      <li>広告が届いた人数（リーチ）は、広告マネージャの「リーチ」「フリークエンシー（1人あたりの平均表示回数）」で実際の値を確認できます。</li>
+      <li>チラシとはデザイン・言葉をそろえているので、両方を見た方には「チラシで見た人だ」と結びつけて覚えていただけます。</li>
+    </ul>
+  </div>
+
+  <footer>2026-12-06 作成｜渋谷ITサポートエージェンシー合同会社</footer>
+</div>
+</body>
+</html>
