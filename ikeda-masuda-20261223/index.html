@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>池田宜史 × 増田和彦 年末特別対談セミナー</title>
+<style>
+:root {
+  --ink: #132544;
+  --red: #a91d2d;
+  --paper: #fbf8f1;
+  --gold: #e9c679;
+  color: var(--ink);
+  font-family: "Yu Gothic", Meiryo, sans-serif;
+  background: #e8edf4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, figure { margin: 0; }
+main {
+  width: min(100%, 600px);
+  margin-inline: auto;
+  background: var(--paper);
+  box-shadow: 0 0 48px #16294b1a;
+  container-type: inline-size;
+}
+/* Paint the copy at the source resolution so it scales with the photograph. */
+.hero-wrap { background: #fdfaf6; }
+.hero { display: block; width: 100%; height: auto; }
+.content { width: calc(100% - 30px); margin-inline: auto; padding-bottom: 18px; }
+.event-card-heading { margin: 0 -10px; }
+.event-lettering { display: block; width: 100%; height: auto; }
+.event {
+  padding: 5px 0 7px;
+  text-align: center;
+}
+.event-title {
+  display: inline-block;
+  margin: 0 auto 5px;
+  padding: 3px 17px 4px;
+  border-radius: 999px;
+  background: #153e84;
+  color: #fff;
+  font-size: clamp(12px, 3.25cqw, 18px);
+  font-weight: 900;
+  letter-spacing: .13em;
+  line-height: 1.25;
+}
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: clamp(6px, 2cqw, 14px);
+  font-size: clamp(17px, 5.2cqw, 27px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.year { font-size: .58em; }
+.day {
+  color: var(--red);
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: 1.58em;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+.day small { font-size: .57em; margin-inline: .05em .13em; }
+.event-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 10px; }
+.event-tags span {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: clamp(13px, 3.7cqw, 20px);
+  font-weight: 800;
+  background: #e4edfc;
+}
+.event-tags span + span { background: #fff0c9; }
+.speakers {
+  margin-top: 12px;
+  color: #142c52;
+  text-align: center;
+}
+.speakers h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1c4381;
+  font-size: clamp(14px,3.8cqw,21px);
+  line-height: 1.2;
+  letter-spacing: .1em;
+}
+.speakers h2::before, .speakers h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #b79864;
+}
+.speaker-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: start;
+  gap: 4px;
+  margin-top: 6px;
+}
+.speaker img, .speaker .ikeda-portrait {
+  display: block;
+  width: clamp(50px,17cqw,92px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 2px solid #b28b43;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.cross {
+  margin-top: clamp(14px,5.6cqw,30px);
+  color: #275096;
+  font: 400 clamp(17px,5cqw,30px)/1 Georgia,serif;
+}
+.speaker-identity {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.speaker-role {
+  color: #315d9c;
+  font-size: clamp(9px,2.7cqw,15px);
+  font-weight: 800;
+}
+.speaker-name {
+  font-size: clamp(14px,4cqw,22px);
+  line-height: 1.25;
+}
+.speaker-title {
+  margin-top: 2px;
+  font-size: clamp(10px,3cqw,16px);
+  font-weight: 750;
+  line-height: 1.35;
+}
+.action-area { margin-top: 12px; }
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: clamp(49px, 13.8cqw, 76px);
+  padding: 8px 9px;
+  border: 2px solid #aee477;
+  border-radius: clamp(20px, 5.9cqw, 34px);
+  background: linear-gradient(180deg,#18a765 0%,#098b4b 25%,#087841 66%,#076c3d 100%);
+  color: #fff;
+  box-shadow: 0 3px 0 #065334, 0 7px 12px #1266493c, inset 0 2px 0 #d4ffbcb5, inset 0 -2px 1px #064b3070;
+  font: 800 clamp(15px, 6.05cqw, 35px)/1.15 "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cta:hover { filter: brightness(1.08); }
+.cta:focus-visible { outline: 3px solid #326edc; outline-offset: 4px; }
+.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #065334, 0 4px 8px #1266493c; }
+.cta-label {
+  position: relative;
+  letter-spacing: -.035em;
+  text-align: center;
+  text-shadow: 0 1px 1px #03311b, 0 2px 3px #053923;
+}
+.cta-label strong {
+  color: #fff375;
+  font-size: 1.13em;
+  font-weight: 700;
+  -webkit-text-stroke: .22px #ffeda9;
+}
+.arrow {
+  position: relative;
+  display: block;
+  width: clamp(23px, 7.3cqw, 39px);
+  height: clamp(23px, 7.3cqw, 39px);
+  color: #f3ffd9;
+  flex: 0 0 auto;
+}
+.arrow circle { fill: #0056344d; stroke-width: 1.25; }
+.arrow path { stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.shine {
+  position: absolute;
+  inset: 0 auto 0 -55%;
+  width: 46%;
+  pointer-events: none;
+  background: linear-gradient(109deg,transparent 8%,#a8deff40 32%,#d4eeff8c 44%,#f5fbffc9 53%,#b1e1ff70 62%,transparent 92%);
+  animation: sweep 4.4s cubic-bezier(.36,.07,.28,.99) infinite;
+}
+.spark {
+  position: absolute;
+  right: 1.7%;
+  top: 10%;
+  width: clamp(22px, 7.4cqw, 43px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse,#ffffff 0%,#fff2b6eb 18%,#fff2b675 36%,transparent 72%);
+  animation: twinkle 4.4s ease-out infinite;
+}
+.spark::before, .spark::after {
+  content: "";
+  position: absolute;
+  inset: 46% 0;
+  background: linear-gradient(90deg,transparent,#fffef4 38% 62%,transparent);
+}
+.spark::after { transform: rotate(90deg); }
+@keyframes sweep {
+  0%, 10% { left: -55%; opacity: 0; }
+  13% { opacity: 1; }
+  35% { left: 92%; opacity: 1; }
+  40%, 100% { left: 105%; opacity: 0; }
+}
+@keyframes twinkle {
+  0%, 32% { opacity: 0; transform: scale(.35) rotate(-12deg); }
+  37% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+  42%, 100% { opacity: 0; transform: scale(.7) rotate(12deg); }
+}
+.notice { margin-top: 12px; font-size: clamp(10px, 2.65cqw, 13px); text-align: center; }
+.notice:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .shine, .spark { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="hero-wrap">
+<svg class="hero" overflow="hidden" viewBox="0 0 1103 1373" role="img" aria-labelledby="hero-copy" xmlns="http://www.w3.org/2000/svg">
+<title id="hero-copy">MNP歴12年・池田宜史 × マイル・ポイ活・増田和彦。マイル・ポイ活の達人も驚いた！ SNS無し、メルマガ無しのド素人が、ゼロから自己アフィだけで740万円稼げた手法を特別公開！ 2027年に完全ゼロから毎月30万円以上安定的に稼ぐ手法はコレ！</title>
+<defs>
+  <clipPath id="photo-end"><path d="M0 0H1103V1205L1020 1210L820 1217L620 1226L500 1229L345 1227L145 1232L0 1297Z"/></clipPath>
+  <clipPath id="affiliate"><path d="M44 420H159L156 487H44Z"/><path d="M250 418H509L501 480L250 484Z"/></clipPath>
+  <filter id="red-ink" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
+    <feColorMatrix type="matrix" values="0 0 -1.2 0 .84  0 0 -1.2 0 .055  0 0 -1.2 0 .11  0 -1.32 0 0 1.30"/>
+    <feMorphology operator="dilate" radius="1.3"/>
+  </filter>
+</defs>
+<defs>
+  <clipPath id="foreground-arc"><path d="M0 920H245V990Q149 1028 65 1087L0 1134Z"/></clipPath>
+  <clipPath id="underline-tip"><path d="M78 972Q95 960 160 954L260 947L260 958Q167 964 90 973Z"/></clipPath>
+</defs>
+<defs>
+  <clipPath id="reveal-line"><path d="M84 871L456 854L452 929L84 952Z"/></clipPath>
+  <filter id="extract-type" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 -1.25 0 1.12"/>
+  </filter>
+  <mask id="reveal-type" maskUnits="userSpaceOnUse" x="82" y="852" width="377" height="102">
+    <g clip-path="url(#reveal-line)"><image href="hero.png" width="1103" height="1426" filter="url(#extract-type)"/></g>
+  </mask>
+  <rect id="reveal-face" x="82" y="852" width="377" height="102" mask="url(#reveal-type)"/>
+  <filter id="black-letter-edge" filterUnits="userSpaceOnUse" x="76" y="846" width="395" height="121">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.35" result="expanded"/>
+    <feFlood flood-color="#101010"/><feComposite in2="expanded" operator="in" result="rim"/>
+    <feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="brushed-gold" gradientUnits="userSpaceOnUse" x1="90" y1="873" x2="94.1" y2="945">
+    <stop stop-color="#995810"/><stop offset=".16" stop-color="#e6ab46"/>
+    <stop offset=".29" stop-color="#ffe5a0"/><stop offset=".38" stop-color="#ffefbb"/>
+    <stop offset=".48" stop-color="#d29a37"/><stop offset=".57" stop-color="#96540e"/>
+    <stop offset=".82" stop-color="#dfaa43"/><stop offset="1" stop-color="#9a600f"/>
+  </linearGradient>
+</defs>
+<image href="hero.png" width="1103" height="1426" clip-path="url(#photo-end)"/>
+<g aria-hidden="true">
+  <defs><image id="speaker-strip-source" href="hero.png" width="1103" height="1426"/></defs>
+  <svg x="123" y="22" width="388" height="62" viewBox="594 22 388 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
+  <svg x="511" y="22" width="39" height="62" viewBox="555 22 39 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
+  <svg x="550" y="22" width="432" height="62" viewBox="123 22 432 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
+</g>
+<g aria-hidden="true" filter="url(#black-letter-edge)">
+  <use href="#reveal-face" transform="translate(1.4 4.2)" fill="#58340f"/>
+  <use href="#reveal-face" transform="translate(.8 2.3)" fill="#85541c"/>
+  <use href="#reveal-face" transform="translate(-.55 -.9)" fill="#9b6828"/>
+  <use href="#reveal-face" fill="url(#brushed-gold)"/>
+</g>
+<g clip-path="url(#foreground-arc)">
+  <image href="phone.png" width="194" height="211" preserveAspectRatio="none" transform="matrix(1 .17 .30 1 8 933)"/>
+</g>
+<image href="hero.png" width="1103" height="1426" clip-path="url(#underline-tip)"/>
+<defs><filter id="paper-edge"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<rect x="429" y="317" width="119" height="92" rx="8" fill="#fdfaf6" filter="url(#paper-edge)"/>
+<g fill="#0864ff" aria-hidden="true">
+  <path d="M366 373l13 -3 -4 48Z"/>
+  <path d="M398 360l14 5 -30 54Z"/>
+  <path d="M423 380l10 10 -44 31Z"/>
+</g>
+<defs>
+  <mask id="income-line-ink" maskUnits="userSpaceOnUse" x="230" y="1018" width="581" height="80">
+    <image href="hero.png" width="1103" height="1426" filter="url(#extract-type)"/>
+  </mask>
+  <filter id="zero-letter-edge" filterUnits="userSpaceOnUse" x="542" y="1016" width="267" height="75">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="edge"/>
+    <feFlood flood-color="#302412"/><feComposite in2="edge" operator="in" result="rim"/>
+    <feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect x="231" y="1028" width="257" height="70" mask="url(#income-line-ink)" fill="#d71427"/>
+<g filter="url(#zero-letter-edge)"><rect x="545.5" y="1019" width="261" height="68" mask="url(#income-line-ink)" fill="#ffdb32"/></g>
+<g clip-path="url(#affiliate)"><image href="hero.png" width="1103" height="1426" filter="url(#red-ink)"/></g>
+<text x="49" y="1311" textLength="643" lengthAdjust="spacingAndGlyphs" font-family="Yu Gothic, Meiryo, sans-serif" font-weight="900" font-style="italic" font-size="68" stroke="#101010" stroke-width="2" fill="#101010">安定的に稼ぐ手法は</text>
+<g id="chosen-circle">
+  <image href="circle-art.png" x="697" y="1201" width="397" height="165" preserveAspectRatio="none"/>
+  <image href="kore.svg" x="733" y="1230" width="295" height="87" preserveAspectRatio="none"/>
+</g>
+</svg>
+</div>
+<div class="content">
+<h1 class="event-card-heading"><svg class="event-lettering" viewBox="0 124 2172 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ribbon-title">
+<title id="ribbon-title">年末特別対談セミナー</title>
+<defs>
+  <image id="blank-band" href="ribbon-art.png" width="2172" height="724"/>
+  <clipPath id="band-half-clip"><rect width="1086" height="724"/></clipPath>
+  <g id="left-half" clip-path="url(#band-half-clip)"><use href="#blank-band" transform="scale(1.36 1)"/></g>
+  <clipPath id="year-characters"><path d="M248 179H786V427L723 433L649 465H507L479 447L410 450L399 478H387L380 451L362 429H245Z"/></clipPath>
+  <filter id="year-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 .77  0 0 0 0 .025  0 0 0 0 .065  7 -7 0 0 -3.3"/>
+  </filter>
+</defs>
+<use href="#left-half"/>
+<use href="#left-half" transform="translate(2172 0) scale(-1 1)"/>
+<svg x="362" y="206" width="445" height="252" viewBox="245 179 543 307">
+  <image href="ribbon.png" width="2172" height="724" clip-path="url(#year-characters)" filter="url(#year-ink)"/>
+</svg>
+<image href="seminar-ink.png" x="800" y="163" width="1013" height="338"/>
+</svg></h1>
+<section class="event" aria-labelledby="event-title">
+  <h2 id="event-title" class="event-title">開催日時</h2>
+  <time class="time" datetime="2026-12-23T21:00:00+09:00">
+    <span class="year">2026年</span><span class="day">12<small>月</small>23<small>日</small></span><span class="hour">（水）21:00〜</span>
+  </time>
+  <p class="event-tags"><span>オンライン（Zoom）</span><span>参加無料</span></p>
+</section>
+<section class="speakers" aria-labelledby="speakers-title">
+  <h2 id="speakers-title">年末特別対談</h2>
+  <div class="speaker-row">
+    <figure class="speaker">
+      <svg class="ikeda-portrait" viewBox="0 29 640 640" aria-hidden="true" focusable="false" overflow="hidden"><image href="ikeda.png" width="860" height="1074"/></svg>
+      <figcaption>
+        <p class="speaker-identity"><span class="speaker-role">話し手</span><strong class="speaker-name">池田 宜史</strong></p>
+        <p class="speaker-title">MNP歴12年</p>
+      </figcaption>
+    </figure>
+    <span class="cross" aria-hidden="true">×</span>
+    <figure class="speaker">
+      <img src="masuda.png" alt="">
+      <figcaption>
+        <p class="speaker-identity"><span class="speaker-role">聞き手</span><strong class="speaker-name">増田 和彦</strong></p>
+        <p class="speaker-title">マイルポイ活の達人</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<div class="action-area">
+  <button class="cta" type="button">
+    <span class="shine" aria-hidden="true"></span>
+    <span class="cta-label"><strong>無料</strong>で対談の席を確保する</span>
+    <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="16" cy="16" r="14.6"/>
+      <path d="M9 16h14m-5-5 5 5-5 5"/>
+    </svg>
+    <span class="spark" aria-hidden="true"></span>
+  </button>
+  <p class="notice" role="status"></p>
+</div>
+</div>
+</main>
+<script>
+document.querySelector(".cta").addEventListener("click", () => {
+  document.querySelector(".notice").textContent = "ローカル確認版です。申込先は準備中です。";
+});
+</script>
+</body>
+</html>
