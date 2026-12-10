@@ -1,0 +1,99 @@
+.duet-portrait {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+  margin: 2.8% 1.5% 2.3%;
+}
+.portrait-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(5px, 1.45cqw, 9px);
+  border: 1px solid #a78c56;
+  background: #f7f1e5;
+  border-radius: 999px 999px 0 0;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: #e2d9ca;
+}
+.photo img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+}
+.ikeda .photo img { width: 100%; left: 0; top: 0; }
+.masuda .photo img { width: 172%; left: -36%; top: -12%; }
+.portrait-card figcaption {
+  padding: 5% 3% 6%;
+  text-align: center;
+  border-top: 1px solid #b79e70;
+  background: #172b46;
+  color: #fffdf8;
+}
+.portrait-card figcaption span {
+  display: block;
+  font: 600 clamp(11px,3.15cqw,17px)/1.45 "Yu Gothic", Meiryo, sans-serif;
+  color: #eee2c8;
+}
+.portrait-card figcaption strong {
+  display: block;
+  margin-top: .08em;
+  font: 600 clamp(20px,5.7cqw,34px)/1.25 "Yu Mincho", YuMincho, "MS PMincho", serif;
+  letter-spacing: .075em;
+}
+
+/* The inner arch follows both the photograph and the nameplate. */
+.portrait-card::before, .portrait-card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.portrait-card::before {
+  inset: clamp(3px, .83cqw, 5px);
+  border: 1px solid #b09860;
+}
+[data-frame="navy"] .portrait-card {
+  border-color: #16293d;
+  background: linear-gradient(125deg, #3d5264, #192e41 26%, #0e2236 63%, #314657);
+  box-shadow: 0 2px 4px #14253828;
+}
+[data-frame="navy"] .portrait-card::before {
+  inset: clamp(4px, 1.1cqw, 7px);
+  border-color: #ab9672;
+}
+[data-frame="navy"] .portrait-card::after {
+  inset: 0;
+  border: 1px solid #72808a;
+  border-bottom: 3px solid #101f30;
+}
+[data-frame="brass"] .portrait-card {
+  border-color: #83663a;
+  background: linear-gradient(120deg, #886c44, #c4a467 16%, #e5d1a4 29%, #a68752 56%, #d0b783 85%, #927549);
+}
+[data-frame="brass"] .portrait-card::before {
+  inset: 2px;
+  border-color: #f1dfb7;
+}
+[data-frame="brass"] .portrait-card figcaption::before,
+[data-frame="brass"] .portrait-card figcaption::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  width: 21%;
+  aspect-ratio: 1.4;
+  background: linear-gradient(135deg, #8e703c, #dfc99a 43%, #b4965e 72%, #877048);
+  clip-path: polygon(0 0, 12% 10%, 12% 62%, 27% 62%, 27% 77%, 78% 77%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+[data-frame="brass"] .portrait-card figcaption::before { left: 0; }
+[data-frame="brass"] .portrait-card figcaption::after { right: 0; transform: scaleX(-1); }
