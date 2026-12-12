@@ -1,339 +1,5 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>池田宜史 × 増田和彦 年末特別対談セミナー</title>
-<style>
-:root {
-  --ink: #132544;
-  --red: #a91d2d;
-  --paper: #fbf8f1;
-  --gold: #e9c679;
-  color: var(--ink);
-  font-family: "Yu Gothic", Meiryo, sans-serif;
-  background: #e8edf4;
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, p, figure { margin: 0; }
-main {
-  width: min(100%, 600px);
-  margin-inline: auto;
-  background: var(--paper);
-  box-shadow: 0 0 48px #16294b1a;
-  container-type: inline-size;
-}
-/* Paint the copy at the source resolution so it scales with the photograph. */
-.hero-wrap { background: #fdfaf6; }
-.hero { display: block; width: 100%; height: auto; }
-.content { width: calc(100% - 30px); margin-inline: auto; padding-bottom: 18px; }
-.event-card-heading { margin: 0 -10px; }
-.event-lettering { display: block; width: 100%; height: auto; }
-.event {
-  padding: 5px 0 7px;
-  text-align: center;
-}
-.event-title {
-  display: inline-block;
-  margin: 0 auto 5px;
-  padding: 3px 17px 4px;
-  border-radius: 999px;
-  background: #153e84;
-  color: #fff;
-  font-size: clamp(12px, 3.25cqw, 18px);
-  font-weight: 900;
-  letter-spacing: .13em;
-  line-height: 1.25;
-}
-.time {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: clamp(6px, 2cqw, 14px);
-  font-size: clamp(17px, 5.2cqw, 27px);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.year { font-size: .58em; }
-.day {
-  color: var(--red);
-  font-family: Georgia, "Yu Mincho", serif;
-  font-size: 1.58em;
-  font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: 1.08;
-}
-.day small { font-size: .57em; margin-inline: .05em .13em; }
-.event-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 10px; }
-.event-tags span {
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: clamp(13px, 3.7cqw, 20px);
-  font-weight: 800;
-  background: #e4edfc;
-}
-.event-tags span + span { background: #fff0c9; }
-.speakers {
-  margin-top: 12px;
-  color: #142c52;
-  text-align: center;
-}
-.speakers h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #1c4381;
-  font-size: clamp(14px,3.8cqw,21px);
-  line-height: 1.2;
-  letter-spacing: .1em;
-}
-.speakers h2::before, .speakers h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #b79864;
-}
-.speaker-row {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
-  align-items: start;
-  gap: 4px;
-  margin-top: 6px;
-}
-.speaker img, .speaker .ikeda-portrait {
-  display: block;
-  width: clamp(50px,17cqw,92px);
-  aspect-ratio: 1;
-  margin-inline: auto;
-  border: 2px solid #b28b43;
-  border-radius: 50%;
-  background: #fff;
-  object-fit: cover;
-  object-position: center 30%;
-}
-
-.cross {
-  margin-top: clamp(14px,5.6cqw,30px);
-  color: #275096;
-  font: 400 clamp(17px,5cqw,30px)/1 Georgia,serif;
-}
-.speaker-identity {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 4px;
-  margin-top: 4px;
-  white-space: nowrap;
-}
-.speaker-role {
-  color: #315d9c;
-  font-size: clamp(9px,2.7cqw,15px);
-  font-weight: 800;
-}
-.speaker-name {
-  font-size: clamp(14px,4cqw,22px);
-  line-height: 1.25;
-}
-.speaker-title {
-  margin-top: 2px;
-  font-size: clamp(10px,3cqw,16px);
-  font-weight: 750;
-  line-height: 1.35;
-}
-.action-area { margin-top: 12px; }
-.cta {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  min-height: clamp(49px, 13.8cqw, 76px);
-  padding: 8px 9px;
-  border: 2px solid #aee477;
-  border-radius: clamp(20px, 5.9cqw, 34px);
-  background: linear-gradient(180deg,#18a765 0%,#098b4b 25%,#087841 66%,#076c3d 100%);
-  color: #fff;
-  box-shadow: 0 3px 0 #065334, 0 7px 12px #1266493c, inset 0 2px 0 #d4ffbcb5, inset 0 -2px 1px #064b3070;
-  font: 800 clamp(15px, 6.05cqw, 35px)/1.15 "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.cta:hover { filter: brightness(1.08); }
-.cta:focus-visible { outline: 3px solid #326edc; outline-offset: 4px; }
-.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #065334, 0 4px 8px #1266493c; }
-.cta-label {
-  position: relative;
-  letter-spacing: -.035em;
-  text-align: center;
-  text-shadow: 0 1px 1px #03311b, 0 2px 3px #053923;
-}
-.cta-label strong {
-  color: #fff375;
-  font-size: 1.13em;
-  font-weight: 700;
-  -webkit-text-stroke: .22px #ffeda9;
-}
-.arrow {
-  position: relative;
-  display: block;
-  width: clamp(23px, 7.3cqw, 39px);
-  height: clamp(23px, 7.3cqw, 39px);
-  color: #f3ffd9;
-  flex: 0 0 auto;
-}
-.arrow circle { fill: #0056344d; stroke-width: 1.25; }
-.arrow path { stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.shine {
-  position: absolute;
-  inset: 0 auto 0 -55%;
-  width: 46%;
-  pointer-events: none;
-  background: linear-gradient(109deg,transparent 8%,#a8deff40 32%,#d4eeff8c 44%,#f5fbffc9 53%,#b1e1ff70 62%,transparent 92%);
-  animation: sweep 4.4s cubic-bezier(.36,.07,.28,.99) infinite;
-}
-.spark {
-  position: absolute;
-  right: 1.7%;
-  top: 10%;
-  width: clamp(22px, 7.4cqw, 43px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(ellipse,#ffffff 0%,#fff2b6eb 18%,#fff2b675 36%,transparent 72%);
-  animation: twinkle 4.4s ease-out infinite;
-}
-.spark::before, .spark::after {
-  content: "";
-  position: absolute;
-  inset: 46% 0;
-  background: linear-gradient(90deg,transparent,#fffef4 38% 62%,transparent);
-}
-.spark::after { transform: rotate(90deg); }
-@keyframes sweep {
-  0%, 10% { left: -55%; opacity: 0; }
-  13% { opacity: 1; }
-  35% { left: 92%; opacity: 1; }
-  40%, 100% { left: 105%; opacity: 0; }
-}
-@keyframes twinkle {
-  0%, 32% { opacity: 0; transform: scale(.35) rotate(-12deg); }
-  37% { opacity: 1; transform: scale(1.15) rotate(4deg); }
-  42%, 100% { opacity: 0; transform: scale(.7) rotate(12deg); }
-}
-.notice { margin-top: 12px; font-size: clamp(10px, 2.65cqw, 13px); text-align: center; }
-.notice:empty { display: none; }
-@media (prefers-reduced-motion: reduce) { .shine, .spark { display: none; } }
-</style>
-</head>
-<body>
-<main>
-<div class="hero-wrap">
-<svg class="hero" overflow="hidden" viewBox="0 0 1103 1373" role="img" aria-labelledby="hero-copy" xmlns="http://www.w3.org/2000/svg">
-<title id="hero-copy">MNP歴12年・池田宜史 × マイル・ポイ活・増田和彦。マイル・ポイ活の達人も驚いた！ SNS無し、メルマガ無しのド素人が、ゼロから自己アフィだけで740万円稼げた手法を特別公開！ 2027年に完全ゼロから毎月30万円以上安定的に稼ぐ手法はコレ！</title>
-<defs>
-  <clipPath id="photo-end"><path d="M0 0H1103V1205L1020 1210L820 1217L620 1226L500 1229L345 1227L145 1232L0 1297Z"/></clipPath>
-  <clipPath id="affiliate"><path d="M44 420H159L156 487H44Z"/><path d="M250 418H509L501 480L250 484Z"/></clipPath>
-  <filter id="red-ink" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
-    <feColorMatrix type="matrix" values="0 0 -1.2 0 .84  0 0 -1.2 0 .055  0 0 -1.2 0 .11  0 -1.32 0 0 1.30"/>
-    <feMorphology operator="dilate" radius="1.3"/>
-  </filter>
-</defs>
-<defs>
-  <clipPath id="foreground-arc"><path d="M0 920H245V990Q149 1028 65 1087L0 1134Z"/></clipPath>
-  <clipPath id="underline-tip"><path d="M78 972Q95 960 160 954L260 947L260 958Q167 964 90 973Z"/></clipPath>
-</defs>
-<defs>
-  <clipPath id="reveal-line"><path d="M84 871L456 854L452 929L84 952Z"/></clipPath>
-  <filter id="extract-type" color-interpolation-filters="sRGB">
-    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 -1.25 0 1.12"/>
-  </filter>
-  <mask id="reveal-type" maskUnits="userSpaceOnUse" x="82" y="852" width="377" height="102">
-    <g clip-path="url(#reveal-line)"><image href="hero.png" width="1103" height="1426" filter="url(#extract-type)"/></g>
-  </mask>
-  <rect id="reveal-face" x="82" y="852" width="377" height="102" mask="url(#reveal-type)"/>
-  <filter id="black-letter-edge" filterUnits="userSpaceOnUse" x="76" y="846" width="395" height="121">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="2.35" result="expanded"/>
-    <feFlood flood-color="#101010"/><feComposite in2="expanded" operator="in" result="rim"/>
-    <feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <linearGradient id="brushed-gold" gradientUnits="userSpaceOnUse" x1="90" y1="873" x2="94.1" y2="945">
-    <stop stop-color="#995810"/><stop offset=".16" stop-color="#e6ab46"/>
-    <stop offset=".29" stop-color="#ffe5a0"/><stop offset=".38" stop-color="#ffefbb"/>
-    <stop offset=".48" stop-color="#d29a37"/><stop offset=".57" stop-color="#96540e"/>
-    <stop offset=".82" stop-color="#dfaa43"/><stop offset="1" stop-color="#9a600f"/>
-  </linearGradient>
-</defs>
-<image href="hero.png" width="1103" height="1426" clip-path="url(#photo-end)"/>
-<g aria-hidden="true">
-  <defs><image id="speaker-strip-source" href="hero.png" width="1103" height="1426"/></defs>
-  <svg x="123" y="22" width="388" height="62" viewBox="594 22 388 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
-  <svg x="511" y="22" width="39" height="62" viewBox="555 22 39 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
-  <svg x="550" y="22" width="432" height="62" viewBox="123 22 432 62" overflow="hidden"><use href="#speaker-strip-source"/></svg>
-</g>
-<g aria-hidden="true" filter="url(#black-letter-edge)">
-  <use href="#reveal-face" transform="translate(1.4 4.2)" fill="#58340f"/>
-  <use href="#reveal-face" transform="translate(.8 2.3)" fill="#85541c"/>
-  <use href="#reveal-face" transform="translate(-.55 -.9)" fill="#9b6828"/>
-  <use href="#reveal-face" fill="url(#brushed-gold)"/>
-</g>
-<g clip-path="url(#foreground-arc)">
-  <image href="phone.png" width="194" height="211" preserveAspectRatio="none" transform="matrix(1 .17 .30 1 8 933)"/>
-</g>
-<image href="hero.png" width="1103" height="1426" clip-path="url(#underline-tip)"/>
-<defs><filter id="paper-edge"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<rect x="429" y="317" width="119" height="92" rx="8" fill="#fdfaf6" filter="url(#paper-edge)"/>
-<g fill="#0864ff" aria-hidden="true">
-  <path d="M366 373l13 -3 -4 48Z"/>
-  <path d="M398 360l14 5 -30 54Z"/>
-  <path d="M423 380l10 10 -44 31Z"/>
-</g>
-<defs>
-  <mask id="income-line-ink" maskUnits="userSpaceOnUse" x="230" y="1018" width="581" height="80">
-    <image href="hero.png" width="1103" height="1426" filter="url(#extract-type)"/>
-  </mask>
-  <filter id="zero-letter-edge" filterUnits="userSpaceOnUse" x="542" y="1016" width="267" height="75">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="edge"/>
-    <feFlood flood-color="#302412"/><feComposite in2="edge" operator="in" result="rim"/>
-    <feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</defs>
-<rect x="231" y="1028" width="257" height="70" mask="url(#income-line-ink)" fill="#d71427"/>
-<g filter="url(#zero-letter-edge)"><rect x="545.5" y="1019" width="261" height="68" mask="url(#income-line-ink)" fill="#ffdb32"/></g>
-<g clip-path="url(#affiliate)"><image href="hero.png" width="1103" height="1426" filter="url(#red-ink)"/></g>
-<text x="49" y="1311" textLength="643" lengthAdjust="spacingAndGlyphs" font-family="Yu Gothic, Meiryo, sans-serif" font-weight="900" font-style="italic" font-size="68" stroke="#101010" stroke-width="2" fill="#101010">安定的に稼ぐ手法は</text>
-<g id="chosen-circle">
-  <image href="circle-art.png" x="697" y="1201" width="397" height="165" preserveAspectRatio="none"/>
-  <image href="kore.svg" x="733" y="1230" width="295" height="87" preserveAspectRatio="none"/>
-</g>
-</svg>
-</div>
-<div class="content">
-<h1 class="event-card-heading"><svg class="event-lettering" viewBox="0 124 2172 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ribbon-title">
-<title id="ribbon-title">年末特別対談セミナー</title>
-<defs>
-  <image id="blank-band" href="ribbon-art.png" width="2172" height="724"/>
-  <clipPath id="band-half-clip"><rect width="1086" height="724"/></clipPath>
-  <g id="left-half" clip-path="url(#band-half-clip)"><use href="#blank-band" transform="scale(1.36 1)"/></g>
-  <clipPath id="year-characters"><path d="M248 179H786V427L723 433L649 465H507L479 447L410 450L399 478H387L380 451L362 429H245Z"/></clipPath>
-  <filter id="year-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feColorMatrix values="0 0 0 0 .77  0 0 0 0 .025  0 0 0 0 .065  7 -7 0 0 -3.3"/>
-  </filter>
-</defs>
-<use href="#left-half"/>
-<use href="#left-half" transform="translate(2172 0) scale(-1 1)"/>
-<svg x="362" y="206" width="445" height="252" viewBox="245 179 543 307">
-  <image href="ribbon.png" width="2172" height="724" clip-path="url(#year-characters)" filter="url(#year-ink)"/>
-</svg>
-<image href="seminar-ink.png" x="800" y="163" width="1013" height="338"/>
-</svg></h1>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>池田宜史 × 増田和彦 年末特別対談セミナー</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="edition.css"></head><body><main class="variant-b"><section class="opening" aria-label="年末特別対談セミナー"><svg class="art-block" role="img" aria-label="マイル・ポイ活の達人も驚いた！ SNS無し、メルマガ無しのド素人が、ゼロから自己アフィだけで740万円稼げた手法を特別公開！ 2027年に完全ゼロから毎月30万円以上安定的に稼ぐ手法はコレ！" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1103 1373"><defs><image id="back" href="assets/master.webp" width="1103" height="1373"/></defs><defs><clipPath id="back-badge"><path d="M8 217L34 133 53 123 58 105 71 108 75 126 80 105 95 107 93 124 106 118 114 128 116 133 812 99 828 87 840 92 845 88 852 95 875 91 852 158Q843 182 815 186L572 200 624 187 554 193 509 218 516 192 87 212Q70 218 57 211Z"/></clipPath></defs><defs><clipPath id="left-copy"><path d="M0 79H802L808 182Q803 229 775 278L710 319 685 358 679 414 687 460 678 477 606 476 603 495 685 508 669 562 693 563 696 580 672 720 618 736 590 751 572 798 538 840 503 893 465 930 417 954 273 1000 195 1044 103 1096 44 1148 0 1175Z"/></clipPath></defs><rect width="1103" height="1373" fill="#093d93"/><image href="assets/phone.webp" x="485" y="71" width="643" height="995" preserveAspectRatio="xMidYMid slice"/><g clip-path="url(#left-copy)"><use href="#back"/></g><svg x="0" y="0" width="1103" height="83" viewBox="0 0 1103 83" preserveAspectRatio="none" overflow="hidden"><use href="#back"/></svg><g clip-path="url(#back-badge)"><use href="#back"/></g><path d="M0 1143Q191 984 504 953L473 966 529 951 504 962 582 951 552 962Q736 948 876 981L854 980 951 1002 925 1001 1008 1022 992 1021 1038 1044 1027 1046 1065 1073 1054 1073 1083 1104 1074 1103 1103 1131V1373H0Z" fill="#fdfaf6"/><path d="M0 1136Q235 960 560 951Q249 987 0 1167Z" fill="#0a6bfa"/><path d="M0 1167Q112 1067 266 1025L245 1038 285 1027Q111 1101 0 1190Z" fill="#11c7ff"/><defs><clipPath id="blow"><path d="M230 1031L919 1013 927 1079 232 1100Z M144 1096H1008V1234H144Z M49 1293L85 1250H701V1325H49Z M698 1270Q728 1226 805 1214Q909 1188 1009 1207Q1091 1220 1094 1264V1368H698Z"/></clipPath></defs><use href="#back" clip-path="url(#blow)"/></svg><div class="content">
+<h1 class="event-card-heading"><img class="event-lettering" src="assets/ribbon.webp" alt="年末特別対談セミナー"> </h1>
 <section class="event" aria-labelledby="event-title">
   <h2 id="event-title" class="event-title">開催日時</h2>
   <time class="time" datetime="2026-12-23T21:00:00+09:00">
@@ -345,24 +11,24 @@ main {
   <h2 id="speakers-title">年末特別対談</h2>
   <div class="speaker-row">
     <figure class="speaker">
-      <svg class="ikeda-portrait" viewBox="0 29 640 640" aria-hidden="true" focusable="false" overflow="hidden"><image href="ikeda.png" width="860" height="1074"/></svg>
+      <svg class="ikeda-portrait" viewBox="0 29 640 640" aria-hidden="true" focusable="false" overflow="hidden"><image href="assets/ikeda.jpg" width="860" height="1074"/></svg>
       <figcaption>
-        <p class="speaker-identity"><span class="speaker-role">話し手</span><strong class="speaker-name">池田 宜史</strong></p>
+        <p class="speaker-identity"><strong class="speaker-name">池田 宜史</strong></p>
         <p class="speaker-title">MNP歴12年</p>
       </figcaption>
     </figure>
     <span class="cross" aria-hidden="true">×</span>
     <figure class="speaker">
-      <img src="masuda.png" alt="">
+      <img src="assets/masuda.jpg" alt="">
       <figcaption>
-        <p class="speaker-identity"><span class="speaker-role">聞き手</span><strong class="speaker-name">増田 和彦</strong></p>
+        <p class="speaker-identity"><strong class="speaker-name">増田 和彦</strong></p>
         <p class="speaker-title">マイルポイ活の達人</p>
       </figcaption>
     </figure>
   </div>
 </section>
 <div class="action-area">
-  <button class="cta" type="button">
+  <button class="cta" type="button" id="hero-entry" aria-describedby="mail-note-opening" aria-controls="top-application" aria-expanded="false">
     <span class="shine" aria-hidden="true"></span>
     <span class="cta-label"><strong>無料</strong>で対談の席を確保する</span>
     <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
@@ -371,14 +37,313 @@ main {
     </svg>
     <span class="spark" aria-hidden="true"></span>
   </button>
-  <p class="notice" role="status"></p>
-</div>
-</div>
-</main>
-<script>
-document.querySelector(".cta").addEventListener("click", () => {
-  document.querySelector(".notice").textContent = "ローカル確認版です。申込先は準備中です。";
-});
-</script>
-</body>
-</html>
+  <p class="entry-mail-note" id="mail-note-opening">ご登録後は、<span class="entry-phrase">増田和彦、</span><span class="entry-phrase">合同会社オフィスM2、</span><span class="entry-phrase">または</span><span class="entry-phrase">提携パートナーから、</span>定期的に<span class="entry-phrase">メールマガジンを</span><span class="entry-phrase">お届けします。</span>配信はメール内のリンクからいつでも<span class="entry-phrase">解除できます。</span></p>
+  <div class="top-application rg-panel rg-top" id="top-application" hidden role="region" aria-labelledby="rg-top-title">
+    
+    <h3 class="rg-title ui-event-title" id="rg-top-title"><span>池田・増田</span> <strong><span><b class="gd-yearend">年末</b>特別対談</span><span>セミナー</span></strong></h3>
+    <dl class="ui-schedule">
+      <div><dt>開催日時</dt><dd><time datetime="2026-12-23T21:00:00+09:00"><span>2026年12月23日（水）</span><span>21:00〜</span></time></dd></div>
+      <div><dt>会場</dt><dd>オンライン（Zoom）</dd></div>
+      <div><dt>参加費</dt><dd><strong>無料</strong></dd></div>
+    </dl>
+    <form class="signup-form rg-form" id="entry-top" onsubmit="return false">
+      <label for="entry-top-email">メールアドレスを入力してください<span class="rg-required" aria-hidden="true">必須</span></label>
+      <input id="entry-top-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.jp" required>
+      <button class="rg-submit" type="submit" aria-describedby="mail-note-top"><span class="gd-cta-label"><b>無料</b>で対談の席を確保する</span><span class="gd-cta-arrow" aria-hidden="true">→</span></button>
+      <p class="entry-mail-note" id="mail-note-top">ご登録後は、<span class="entry-phrase">増田和彦、</span><span class="entry-phrase">合同会社オフィスM2、</span><span class="entry-phrase">または</span><span class="entry-phrase">提携パートナーから、</span>定期的に<span class="entry-phrase">メールマガジンを</span><span class="entry-phrase">お届けします。</span>配信はメール内のリンクからいつでも<span class="entry-phrase">解除できます。</span></p>
+      <p class="form-help" role="status"><span>確認用フォームです。</span><wbr><span>メールアドレスは送信されません。</span></p>
+    </form>
+    <div class="rg-after"><p class="gd-next"><span><b>2027</b>年に稼ぐ人は、</span><strong><span>今から</span><wbr><span>動いている人です。</span></strong></p><p class="entry-line-note">メール登録後の画面に、<strong>公式LINE</strong>の登録案内が表示されます。公式LINEも忘れずに<span class="entry-phrase">ご登録ください。</span></p><p>絶対にこの波に乗り遅れるな。<wbr>次のチャンスは何年先かわかりません。</p><p>Zoomなので、<wbr>ご自宅から参加できます。</p></div>
+  </div>
+</div></section><div class="lp-story">
+<section id="body-start" class="chapter concerns ac1 ac1-concerns" aria-labelledby="ac1-release-title">
+  <header class="dc-dawn">
+<img src="assets/hatsuhinode.webp" alt="" width="1536" height="1024" decoding="async">
+<h2 id="ac1-release-title"><span class="dc-year"><b>2027</b>年、</span><span class="dc-care">こんな悩みは</span><strong><small>もう</small>おさらば！</strong></h2>
+</header>
+  <div class="ac1-content ac1-concerns-body">
+    <ul class="ac1-concerns-list" role="list">
+      <li><strong>物価</strong>は上がるのに、給料はほとんど上がらない</li>
+      <li><strong>定年</strong>で、これから収入が減る<span class="ac1-keep">（もう減った）</span></li>
+      <li><strong>老後のお金</strong>、子どもや孫に使うお金を、もう少し用意しておきたい</li>
+      <li>副業に興味はあるけれど、<strong>SNSやブログで発信する</strong>のは<span class="fm-keep">自分には無理だと思う</span></li>
+      <li>前に副業やスクールにお金を払ったのに、<strong>結果が出なかった</strong></li>
+    </ul>
+    <p class="ac1-invitation"><span><b>1</b>つでも当てはまるなら、</span><strong>今回の対談は<wbr>あなたのためのものです。</strong></p>
+  </div>
+</section>
+
+<section class="chapter opportunity ac1 ac1-letter" aria-labelledby="ac1-letter-title">
+  <header class="dc-wave"><img src="assets/surf-break.webp" width="1536" height="1024" alt="" loading="lazy"><div><h2 id="ac1-letter-title"><span>今、この波に</span><strong>乗り遅れるな。</strong></h2><p><span>こんなに稼げるタイミングは</span><span>いつまで続くかわかりません</span></p></div></header>
+  <div class="ac1-content">
+    <div class="ac1-letter-copy ac1-prose">
+      <p><b>チャンスの女神に後ろ髪は<span class="sr-keep">ありません。</span></b></p>
+      <p>これからみなさんにお教えする手法は、私が<span class="ac1-keep">12年</span>やり続けてきた手法ではありませんし、今後もずっと続くかもわかりません。</p>
+      <p>ただ、確実に言えることは、<strong>今始めたら稼げますよ。</strong>という<span class="sr-keep">ことだけです。</span></p>
+      <div class="ac1-exchange">
+        <p class="ac1-reader-question">じゃあ、今のバブル状態が<wbr>終わったら？</p>
+        <p>その場合は、終わったときに次のやり方へすぐ切り替えるだけです。私はずっとそうしてきました。</p>
+      </div>
+      <p>しかも、短期間でも稼いだお金があれば、その先が変わります。</p>
+      <p>いまのうちに始めて、終わっても次に移れる準備をしておく。<strong>その両方を、この対談でお話しします。</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter method ac1 ac1-method mx-method" aria-labelledby="ac1-why-title">
+  <header class="mx-mast">
+    <div class="mx-sign-row"><figure><svg class="mx-sign" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="53" fill="#fffdf7"/><g fill="#162735"><circle cx="39" cy="49" r="7.5"/><circle cx="81" cy="49" r="7.5"/><path d="M23 75q0-16 16-16 11 0 15 9v11H23zm43 4V68q4-9 15-9 16 0 16 16v4z"/><circle cx="60" cy="40" r="10"/><path d="M40 87V76q0-20 20-20t20 20v11Z" stroke="#fffdf7" stroke-width="3"/></g><g fill="none" stroke="#bf2630" stroke-width="9"><path d="M22 98L98 22"/><circle cx="60" cy="60" r="52"/></g></svg><figcaption>集客<span>しない</span></figcaption></figure>
+      <figure><svg class="mx-sign" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="53" fill="#fffdf7"/><g fill="#162735"><path d="M28 49h17l32-15v49L45 69H28z"/><path d="m36 67 5 18h11l-6-18z"/></g><g fill="none" stroke="#162735" stroke-width="4" stroke-linecap="round"><path d="M85 48q8 10 0 21m6-28q15 17 0 35"/></g><g fill="none" stroke="#bf2630" stroke-width="9"><path d="M22 98L98 22"/><circle cx="60" cy="60" r="52"/></g></svg><figcaption>発信<span>もしない</span></figcaption></figure>
+      <figure><svg class="mx-sign" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="53" fill="#fffdf7"/><path fill="#162735" fill-rule="evenodd" d="M24 58 53 28h24l14 14v24L61 96Zm40-22a5.5 5.5 0 1 0 .1 11 5.5 5.5 0 0 0-.1-11Z"/><path d="m39 60 13 13" stroke="#fffdf7" stroke-width="3.6" stroke-linecap="round"/><g fill="none" stroke="#bf2630" stroke-width="9"><path d="M22 98L98 22"/><circle cx="60" cy="60" r="52"/></g></svg><figcaption>売ら<span>ない</span></figcaption></figure></div>
+    <h2 id="ac1-why-title"><span class="mx-prelude">この<b>3</b>つをしないのに、</span><strong><small>でも</small>稼げる。<em>なぜ<span>？</span></em></strong></h2>
+  </header>
+  <div class="ac1-content ac1-answer-body">
+    <figure class="mx-coupling">
+      <svg class="mx-transmission" viewBox="0 0 310 164" aria-hidden="true" focusable="false">
+  <path d="M156.9 66.0L158.1 71.3L168.5 73.7L168.5 90.3L158.1 92.7L156.9 98.0L155.2 103.3L163.1 110.6L154.8 124.9L144.6 121.8L140.8 125.8L136.8 129.6L139.9 139.8L125.6 148.1L118.3 140.2L113.0 141.9L107.7 143.1L105.3 153.5L88.7 153.5L86.3 143.1L81.0 141.9L75.7 140.2L68.4 148.1L54.1 139.8L57.2 129.6L53.2 125.8L49.4 121.8L39.2 124.9L30.9 110.6L38.8 103.3L37.1 98.0L35.9 92.7L25.5 90.3L25.5 73.7L35.9 71.3L37.1 66.0L38.8 60.7L30.9 53.4L39.2 39.1L49.4 42.2L53.2 38.2L57.2 34.4L54.1 24.2L68.4 15.9L75.7 23.8L81.0 22.1L86.3 20.9L88.7 10.5L105.3 10.5L107.7 20.9L113.0 22.1L118.3 23.8L125.6 15.9L139.9 24.2L136.8 34.4L140.8 38.2L144.6 42.2L154.8 39.1L163.1 53.4L155.2 60.7Z" fill="#204e90" stroke="#16356a" stroke-width="2" stroke-linejoin="round"/><circle cx="97" cy="82" r="49" fill="#f9f5e7" stroke="#bca16b" stroke-width="3"/>
+  <path d="M258.2 66.3L259.8 71.5L269.4 73.6L269.4 90.4L259.8 92.5L258.2 97.7L256.1 102.7L262.0 110.5L251.2 123.4L242.6 118.8L238.0 121.8L233.1 124.3L232.7 134.1L216.2 137.0L212.4 127.9L207.0 127.3L201.7 126.0L195.1 133.3L180.5 124.9L183.5 115.5L179.8 111.6L176.5 107.2L166.8 108.5L161.0 92.7L169.3 87.4L169.0 82.0L169.3 76.6L161.0 71.3L166.8 55.5L176.5 56.8L179.8 52.4L183.5 48.5L180.5 39.1L195.1 30.7L201.7 38.0L207.0 36.7L212.4 36.1L216.2 27.0L232.7 29.9L233.1 39.7L238.0 42.2L242.6 45.2L251.2 40.6L262.0 53.5L256.1 61.3Z" fill="#edcb78" stroke="#ab8436" stroke-width="2" stroke-linejoin="round"/><circle cx="215" cy="82" r="34" fill="#fff8dc" stroke="#bc9750" stroke-width="2"/>
+  <g fill="none" stroke="#173e79" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#fffefa" d="M73 54h34l10 10v44H73z"/><path d="M107 55v10h10M82 75h23m-23 10h16"/><circle cx="110" cy="99" r="14" fill="#f9d67b"/><path d="m103 93 7 8 7-8m-7 8v7m-6-7h12m-12 4h12" stroke-width="2.8"/></g>
+  <g fill="none" stroke="#694914" stroke-width="3.2" stroke-linejoin="round"><path d="M202 60h18l9 10v35h-27z" fill="#fffefd"/><rect x="207" y="77" width="16" height="20" rx="2" fill="#edd193"/><path d="M208 87h14m-8-9v17" stroke-width="2"/></g>
+</svg>
+      <div class="mx-components"><div><b>自己アフィリエイト</b><span>自分の申し込みで<wbr>報酬を受け取る</span></div><i aria-hidden="true">×</i><div><b>MNP</b><span>携帯番号を引き継いで<wbr>回線を乗り換える</span></div></div>
+      <figcaption>それは、自己アフィリエイトと<wbr>MNPの組み合わせだからです。</figcaption>
+    </figure>
+    <div class="ac1-prose ac1-method-story">
+      <p>多くの方は、MNPや自己アフィリエイトをしても、両方の組み合わせまでは考えていない人がほとんどです。</p>
+      <p class="ac1-turn-line"><strong>でも、私のやり方は違います。</strong></p>
+      <p>普通なら、単発で終わってしまうMNPと自己アフィリを、実質無制限にできてしまう仕組みを作りました。</p>
+      <p>フォロワーを集める必要も、文章を書いて発信する必要もありません。</p>
+      <p>ふだんの作業は、スマホと、<strong class="ac1-keep">1日1時間ほど</strong>が中心。<span class="fm-keep">パソコンも要りません。</span></p>
+      <p>だから、「SNS無し、メルマガ無しのド素人」でも、ゼロから<span class="sr-keep">始められるのです。</span></p>
+      <aside class="ac1-prep-note"><p>始める前には、回線や端末の準備が要ります。<wbr>準備の中身は、対談で正直にお話しします。</p></aside>
+    </div>
+  </div>
+</section>
+
+<section class="chapter repeat ac1 ac1-repeat" aria-labelledby="ac1-repeat-title">
+  <div class="ac1-content">
+    <h2 class="ac1-repeat-title" id="ac1-repeat-title"><small>おひとり様<span class="ac1-keep">1回</span>が原則の自己アフィが、</small><span>なぜ<strong>毎月</strong></span><span>できるのか？</span></h2>
+    <div class="ac1-prose">
+      <p>自己アフィリエイトとは、企業が出している紹介キャンペーンや広告の報酬を、自分の申し込みで受け取るやり方のことです。</p>
+      <p>基本的にはとても簡単で、誰でもできて、しかも、報酬が高い。これが、自己アフィリのいいところです。</p>
+    </div>
+    <figure class="dc-comparison" aria-label="一般的な自己アフィリエイトと今回の対談の手法の比較">
+<div class="dc-once"><div><p>ただ、ふつうの<wbr>自己アフィリエイトは、</p><h3>1つの案件で<strong>1回きり。</strong></h3></div>
+<p>なので、続けるほど、申し込める案件は減っていきます。</p></div>
+<div class="mx-loop"><p>今回の対談でお伝えするのは、</p><p class="mx-loop-lead">1回きりで終わらず、</p>
+      <div class="mx-orbit">
+        <svg viewBox="0 0 340 198" role="img" aria-label="今月から翌月、翌々月へ、同じ流れをくり返します">
+          <ellipse cx="170" cy="98" rx="132" ry="72" fill="none" stroke="#486e9b" stroke-width="7"/>
+          <ellipse cx="170" cy="98" rx="132" ry="72" fill="none" stroke="#ffd77b" stroke-width="2.8"/>
+          <g fill="none" stroke="#ffdc88" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m278 56 10 11 2-14"/><path d="m177 164-12 6 12 5"/><path d="m49 67 5-13 8 11"/>
+          </g>
+          <g text-anchor="middle" font-family="Meiryo, sans-serif" font-weight="700" font-size="18">
+            <rect x="130" y="7" width="80" height="35" rx="17.5" fill="#fff4c8" stroke="#e9ba57" stroke-width="2"/><text x="170" y="31" fill="#17345b">今月</text>
+            <rect x="244" y="123" width="77" height="34" rx="17" fill="#fffcf1" stroke="#e9ba57" stroke-width="2"/><text x="282.5" y="146" fill="#17345b">翌月</text>
+            <rect x="12" y="123" width="91" height="34" rx="17" fill="#fffcf1" stroke="#e9ba57" stroke-width="2"/><text x="57.5" y="146" fill="#17345b">翌々月</text>
+          </g>
+        </svg>
+        <h3><strong>毎月</strong><span>くり返せる</span></h3>
+      </div>
+      <p class="mx-loop-definition">自己アフィリエイトです。</p>
+      <p>だから、時間の許す限り、報酬がいくらでも稼げてしまうのです。</p></div></figure>
+<p class="ac1-repeat-end">この凄さ、<wbr>わかりますか？</p>
+  </div>
+</section>
+
+<section class="chapter mobile-method ac1 ac1-mobile ui-compare-chapter" aria-labelledby="ac1-mobile-title">
+  <header class="im-hero">
+    <img class="im-handset" src="assets/mobile-handset-blue.webp" alt="" loading="lazy" decoding="async">
+    <div class="im-hero-type">
+      <p class="im-kicker">この手法のキモ</p>
+      <h2 id="ac1-mobile-title">池田<span>モバイル</span></h2>
+      <p class="im-descriptor">乗り換え専用の格安SIM</p>
+      <p class="im-advantage"><span>池田が自社で審査し、</span><strong>乗り換え用の<wbr>番号を発行。</strong></p>
+    </div>
+  </header>
+  <div class="ac1-content ui-mobile-inner">
+    <figure class="gr-routes" aria-labelledby="gr-routes-title">
+      <figcaption id="gr-routes-title">乗り換え元の回線は、<wbr><strong>どう用意する？</strong></figcaption>
+      <div class="gr-route gr-store">
+        <h3><span>ふつうの方法</span><strong>他社の店舗で申し込む場合</strong></h3>
+        <ol>
+          <li><b><span>書類をそろえて</span><span>店舗へ行く</span></b><p>本人確認書類を持って店舗へ。<strong>書類が足りない</strong>と、そろうまで手続きは進みません。</p></li>
+          <li><b><span>他社の審査で</span><span>止まることも</span></b><p>申込先の<strong>審査に落ちる</strong>と、乗り換え元の回線を用意できません。</p></li>
+          <li><b><span>作れた回線で</span><span>乗り換える</span></b><p>契約できた回線の番号を使って、次の会社へ申し込みます。</p></li>
+        </ol>
+      </div>
+      <div class="gr-route gr-own">
+        <h3><span>池田モバイルなら</span><strong>乗り換え元を、自宅で用意</strong></h3>
+        <ol>
+          <li><b><span>案内に沿って</span><span>自宅で申し込む</span></b><p>発行元の池田が手順を案内します。回線の申し込みは<span class="gr-phrase">来店不要です。</span></p></li>
+          <li><b><span>起点の回線は</span><span>他社審査なし</span></b><p>池田が申込名義と本人確認書類の氏名を照合。乗り換え元を作る段階で、他社の審査を受けずに済みます。</p></li>
+          <li><b><span>自社で</span><span>予約番号を発行</span></b><p>確認が済めば、最短即日でMNP予約番号を発行します。その番号で他社へ乗り換えます。</p></li>
+        </ol>
+        <p class="gr-destination">乗り換え先の契約には、その会社の手続きと審査があります。</p>
+      </div>
+    </figure>
+    <p class="ui-edge"><span>だから誰にもまねできない</span><strong><b>圧倒的</b><small>な</small><em>優位性。</em></strong></p>
+    <div class="ac1-prose ui-mobile-copy">
+      <p>池田モバイルは、私が電気通信事業者として自分で出している、乗り換え専用の格安SIMです。</p>
+      <p>毎月できる自己アフィリエイトも、携帯の乗り換え（MNP）も、元になる携帯の回線が要ります。</p>
+      <p>ふつうは、世の中の格安SIMの会社で回線を作ります。すると、作れる回線の数で、回せる回数に天井ができてしまいます。</p>
+      <div class="ui-wire"><p><strong>池田モバイルは、審査を池田が自分で行います。</strong></p><p>最短即日、何回線でも、乗り換えに使う番号を出せます。</p></div>
+      <p>池田モバイルを乗り換えの元にすれば、これまで使っていた格安SIMの会社が、今度は乗り換え先になります。</p>
+      <p>回線の天井がなくなり、回せる回数が一気に広がるのです。</p>
+      <p>ほとんどの方は、自分で格安SIMを出すことは、まねできません。</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter prepare ac1 ac1-prepare" aria-labelledby="ac1-prepare-title">
+  <div class="ac1-content cp-body">
+    <header class="cp-head">
+      <h2 id="ac1-prepare-title"><span><b>2027</b>年に稼ぐ人は、</span><strong>今から<wbr>動いている人です。</strong></h2>
+      <p>もちろん、私も今から動きます。<wbr><span class="fm-keep">だからあなたも。</span></p>
+      <p class="entry-line-note">メール登録後の画面に、<strong>公式LINE</strong>の登録案内が表示されます。公式LINEも忘れずに<span class="entry-phrase">ご登録ください。</span></p>
+    </header>
+    <figure class="cp-calendar">
+      <figcaption><span>2026年</span><strong>12</strong><span>月</span></figcaption>
+      <table aria-label="2026年12月のカレンダー。23日水曜日に対談セミナーを開催。">
+        <thead><tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr></thead>
+        <tbody>
+          <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+          <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+          <tr><td>20</td><td>21</td><td>22</td><td class="cp-event"><time datetime="2026-12-23">23</time></td><td>24</td><td>25</td><td>26</td></tr>
+          <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="gd-date-key"><time datetime="2026-12-23">12月23日（水）</time><strong>対談セミナー</strong></p>
+    </figure>
+    <div class="ac1-prose cp-copy">
+      <p>毎月できる自己アフィリエイトは、今日申し込んで、明日から報酬が入るものではありません。</p>
+      <p>回線を用意し、端末も一定の時間動かしておく<strong>「仕込み」</strong>をしてから、はじめて回り始めます。</p>
+      <p>講座でも、まず回線と端末を用意して、仕込みの期間を取ってから本格的に回すやり方を教えています。</p>
+      <p>だから、<span class="ac1-keep">2027年</span>に入ってから調べ始めると、その分だけ始まりが<span class="sr-keep">遅れます。</span></p>
+    </div>
+    <p class="cp-appointment"><time datetime="2026-12-23">12月23日</time>の対談は、<br><strong>その準備の中身を知る場です。</strong></p>
+  </div>
+</section>
+
+
+<section class="chapter results cor-people" aria-labelledby="people-title">
+<div class="inner cor-inner"><header class="cor-title"><h2 id="people-title">実践者の声</h2><p>最大740万円。<wbr>毎月30万円程度なら誰でも。</p></header><div class="reports cor-reports"><article class="report cor-card"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-1.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">受講生Mさん</span><small>［会社員］</small></h3></header><div class="cor-paper"><blockquote class="cor-quote"><p>「僕もそうですけど、基本、友達がいないので、紹介する人もいないんです。」</p><p>「始めたばかりのころは、紹介が全然決まらなくて。」</p><p>「でも、やり方を知って、そのとおりにやると、成功率がどんどん上がっていきました。」</p><p>「本当にやってよかったなと<span class="fm-keep">思っています。」</span></p></blockquote><div class="cor-facts"><p class="result cor-amount gold-amount"><span class="amount-context">会社員のまま月15〜30万円、10月は</span><strong class="amount-display"><b>68</b><small>万</small><b>2,000</b><small>円</small></strong></p><div class="cor-story"><p>本業は忙しい会社員で、作業は<span class="copy-phrase">1日1時間ほど。</span>テレビを見ながら<span class="fm-keep">やっているそうです。</span></p><p>2026年6月〜9月は月15〜30万円。10月は<span class="fm-keep">68万2,000円</span>でした。</p></div></div></div></article><article class="report cor-card"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-2.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">受講生Dさん</span><small>［会社員］</small></h3></header><div class="cor-paper"><div class="cor-facts"><p class="result cor-amount gold-amount gold-short"><span class="amount-context">iPhoneせどりで利益</span><strong class="amount-display"><small>年</small><b>400</b><small>万</small><small>円超</small></strong></p><div class="cor-story"><p>会社員を続けながら、月にすると約33万円を稼ぐことが<span class="sr-keep">できました。</span></p><p>自己アフィリエイトとは別の柱として、講座で教えてもらったやり方をそのまま実践しただけです。</p></div></div></div></article><article class="report cor-card"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-3.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">受講生Hさん</span><small>［北海道］</small></h3></header><div class="cor-paper"><div class="cor-facts"><p class="result cor-amount gold-amount gold-short"><span class="amount-context">1か月目3万5,000円から、4か月目は</span><strong class="amount-display"><small>月</small><b>31</b><small>万</small><small>円</small></strong><span class="amount-tail">本業の給料を超えました。</span></p><div class="cor-story"><p>本業を持ちながら、毎月できる自己アフィリエイトだけで<span class="sr-keep">達成できました。</span></p><p>2か月目12万円、3か月目27万円とコツをつかんで伸び、5か月目（2026年10月）も<span class="fm-keep">26万円。</span></p><p>本業の給料を超えました。</p></div></div><figure class="pf-chart" role="img" aria-label="受講生Hさんの月ごとの実績。1か月目3.5万円、2か月目12万円、3か月目27万円、4か月目31万円、5か月目26万円"><span class="pf-chart-unit" aria-hidden="true">（万円）</span><div class="pf-bars" aria-hidden="true"><div class="pf-bar" style="--level:11.3%"><div class="pf-bar-zone"><div class="pf-column"><b>3.5</b></div></div><span>1か月目</span></div><div class="pf-bar" style="--level:38.7%"><div class="pf-bar-zone"><div class="pf-column"><b>12</b></div></div><span>2か月目</span></div><div class="pf-bar" style="--level:87.1%"><div class="pf-bar-zone"><div class="pf-column"><b>27</b></div></div><span>3か月目</span></div><div class="pf-bar" style="--level:100.0%"><div class="pf-bar-zone"><div class="pf-column"><b>31</b></div></div><span>4か月目</span></div><div class="pf-bar" style="--level:83.9%"><div class="pf-bar-zone"><div class="pf-column"><b>26</b></div></div><span>5か月目</span></div></div></figure></div></article><article class="report cor-card"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-4.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">Rさん</span><small>［20代女性］</small></h3></header><div class="cor-paper"><div class="cor-facts"><p class="result cor-amount gold-amount"><span class="amount-context">2026年8月は</span><strong class="amount-display"><b>32</b><small>万</small><b>6,900</b><small>円</small></strong><span class="amount-tail"><span class="cor-punctuation">、</span>10月も<span class="fm-keep">30万円超</span></span></p><div class="cor-story"><p>アシスタントの仕事をしながら、毎月できる自己アフィリエイトに取り組んでいます。</p><p>7月5万8,000円、8月32万6,900円、9月16万1,200円、10月は30万円を超えたそうです。</p></div></div></div></article><article class="report cor-card cor-source"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-5.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">実績を報告された方</span><small>［MNPの実績報告］</small></h3></header><div class="cor-paper"><blockquote class="cor-quote"><p>倍まではいきませんでしたが、<wbr>3月に加入してからかなり稼がせてもらいました。<strong>本当に<span class="fm-keep">感謝しております。</span></strong></p></blockquote><p class="cor-source-link"><a href="#report-mnp-1"><span class="cor-attachment"><img src="assets/mnp-1.jpg" alt="" loading="lazy"></span><span>MNPの実績報告を見る</span><i aria-hidden="true">↓</i></a></p></div></article><article class="report cor-card cor-source"><header class="cor-profile"><span class="cor-portrait"><img src="assets/participant-icon-6.webp" alt="" width="120" height="120" loading="lazy" decoding="async"></span><h3><span class="cor-name">実績を報告された方</span><small>［維持費を含めた実績報告］</small></h3></header><div class="cor-paper"><blockquote class="cor-quote"><p class="gold-exact"><span class="amount-context">維持費を払い切ると</span><strong class="letter-number amount-display"><b>633</b><b>400</b><small>円</small></strong><span class="amount-tail">になります。</span></p></blockquote><p class="cor-source-link"><a href="#report-mnp-6"><span class="cor-attachment"><img src="assets/mnp-6.jpg" alt="" loading="lazy"></span><span>維持費を含めた実績報告を見る</span><i aria-hidden="true">↓</i></a></p></div></article></div></div></section>
+
+<section class="chapter evidence pf-evidence"><div class="inner pf-inner">
+<header class="pf-archive-title"><h2><small><b>2026</b>年の</small>実績報告</h2><p>画像を押すと、<wbr>報告の全文を拡大して読めます。</p></header>
+<div class="gallery pf-folios pf-report-list">
+<figure class="pf-folio pf-calendar-report" id="proof-tiktok"><figcaption>
+        <h3>11月のTikTok Lite実践報告</h3>
+        <p>実践者が11月1日から30日までの金額を記録したカレンダーです。1日は78,000円、2日は0円、30日は61,000円と、日によって差があります。</p>
+      </figcaption><div class="nov-sheet"><table class="nov-table"><caption><span>11月の日別実績</span><small>単位<span class="nov-wide"> 円</span><span class="nov-small"> 万円</span></small></caption><thead><tr><th scope="col" abbr="日曜日">日</th><th scope="col" abbr="月曜日">月</th><th scope="col" abbr="火曜日">火</th><th scope="col" abbr="水曜日">水</th><th scope="col" abbr="木曜日">木</th><th scope="col" abbr="金曜日">金</th><th scope="col" abbr="土曜日">土</th></tr></thead><tbody><tr><td class="nov-day"><span class="nov-readable">1日、78,000円</span><span class="nov-date" aria-hidden="true">1</span><data value="78000" aria-hidden="true"><b class="nov-wide">78,000</b><b class="nov-small">7.8</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">2日、0円</span><span class="nov-date" aria-hidden="true">2</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">3日、0円</span><span class="nov-date" aria-hidden="true">3</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">4日、40,000円</span><span class="nov-date" aria-hidden="true">4</span><data value="40000" aria-hidden="true"><b class="nov-wide">40,000</b><b class="nov-small">4</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">5日、0円</span><span class="nov-date" aria-hidden="true">5</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">6日、0円</span><span class="nov-date" aria-hidden="true">6</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">7日、8,000円</span><span class="nov-date" aria-hidden="true">7</span><data value="8000" aria-hidden="true"><b class="nov-wide">8,000</b><b class="nov-small">0.8</b></data></td></tr><tr><td class="nov-day"><span class="nov-readable">8日、45,000円</span><span class="nov-date" aria-hidden="true">8</span><data value="45000" aria-hidden="true"><b class="nov-wide">45,000</b><b class="nov-small">4.5</b></data></td><td class="nov-day"><span class="nov-readable">9日、39,000円</span><span class="nov-date" aria-hidden="true">9</span><data value="39000" aria-hidden="true"><b class="nov-wide">39,000</b><b class="nov-small">3.9</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">10日、0円</span><span class="nov-date" aria-hidden="true">10</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">11日、0円</span><span class="nov-date" aria-hidden="true">11</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">12日、16,000円</span><span class="nov-date" aria-hidden="true">12</span><data value="16000" aria-hidden="true"><b class="nov-wide">16,000</b><b class="nov-small">1.6</b></data></td><td class="nov-day"><span class="nov-readable">13日、16,000円</span><span class="nov-date" aria-hidden="true">13</span><data value="16000" aria-hidden="true"><b class="nov-wide">16,000</b><b class="nov-small">1.6</b></data></td><td class="nov-day"><span class="nov-readable">14日、48,000円</span><span class="nov-date" aria-hidden="true">14</span><data value="48000" aria-hidden="true"><b class="nov-wide">48,000</b><b class="nov-small">4.8</b></data></td></tr><tr><td class="nov-day"><span class="nov-readable">15日、16,000円</span><span class="nov-date" aria-hidden="true">15</span><data value="16000" aria-hidden="true"><b class="nov-wide">16,000</b><b class="nov-small">1.6</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">16日、0円</span><span class="nov-date" aria-hidden="true">16</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">17日、56,000円</span><span class="nov-date" aria-hidden="true">17</span><data value="56000" aria-hidden="true"><b class="nov-wide">56,000</b><b class="nov-small">5.6</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">18日、0円</span><span class="nov-date" aria-hidden="true">18</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">19日、0円</span><span class="nov-date" aria-hidden="true">19</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">20日、10,000円</span><span class="nov-date" aria-hidden="true">20</span><data value="10000" aria-hidden="true"><b class="nov-wide">10,000</b><b class="nov-small">1</b></data></td><td class="nov-day"><span class="nov-readable">21日、16,000円</span><span class="nov-date" aria-hidden="true">21</span><data value="16000" aria-hidden="true"><b class="nov-wide">16,000</b><b class="nov-small">1.6</b></data></td></tr><tr><td class="nov-day nov-zero"><span class="nov-readable">22日、0円</span><span class="nov-date" aria-hidden="true">22</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day nov-zero"><span class="nov-readable">23日、0円</span><span class="nov-date" aria-hidden="true">23</span><data value="0" aria-hidden="true"><b class="nov-wide">0</b><b class="nov-small">0</b></data></td><td class="nov-day"><span class="nov-readable">24日、32,000円</span><span class="nov-date" aria-hidden="true">24</span><data value="32000" aria-hidden="true"><b class="nov-wide">32,000</b><b class="nov-small">3.2</b></data></td><td class="nov-day"><span class="nov-readable">25日、32,000円</span><span class="nov-date" aria-hidden="true">25</span><data value="32000" aria-hidden="true"><b class="nov-wide">32,000</b><b class="nov-small">3.2</b></data></td><td class="nov-day"><span class="nov-readable">26日、50,000円</span><span class="nov-date" aria-hidden="true">26</span><data value="50000" aria-hidden="true"><b class="nov-wide">50,000</b><b class="nov-small">5</b></data></td><td class="nov-day"><span class="nov-readable">27日、18,000円</span><span class="nov-date" aria-hidden="true">27</span><data value="18000" aria-hidden="true"><b class="nov-wide">18,000</b><b class="nov-small">1.8</b></data></td><td class="nov-day"><span class="nov-readable">28日、58,000円</span><span class="nov-date" aria-hidden="true">28</span><data value="58000" aria-hidden="true"><b class="nov-wide">58,000</b><b class="nov-small">5.8</b></data></td></tr><tr><td class="nov-day"><span class="nov-readable">29日、16,000円</span><span class="nov-date" aria-hidden="true">29</span><data value="16000" aria-hidden="true"><b class="nov-wide">16,000</b><b class="nov-small">1.6</b></data></td><td class="nov-day"><span class="nov-readable">30日、61,000円</span><span class="nov-date" aria-hidden="true">30</span><data value="61000" aria-hidden="true"><b class="nov-wide">61,000</b><b class="nov-small">6.1</b></data></td><td class="nov-empty"></td><td class="nov-empty"></td><td class="nov-empty"></td><td class="nov-empty"></td><td class="nov-empty"></td></tr></tbody></table></div><div class="pf-calendar-caption">
+        <p class="nov-total"><span>日別欄30日分の合計は</span><strong>65<small>万</small>5,000<small>円</small></strong><span class="nov-readable">です。</span></p>
+        <p>提供資料のファイル名には「62万4240円」とあります。報告者の氏名、金額が異なる理由、経費を引いた額かどうかは記載されていません。</p>
+      </div><a aria-label="11月1日〜30日、TikTok Liteの日別実績のスクリーンショットを拡大" class="proof-image nov-cite" data-caption="11月1日〜30日、TikTok Liteの日別実績" href="assets/tiktok-1.jpg">
+<img alt="11月1日〜30日、TikTok Liteの日別実績の実績報告" loading="lazy" src="assets/tiktok-1.jpg">
+<span class="nov-cite-label">出典：提供資料「11月 TikTok実績カレンダー」<br><b>元画像を拡大する</b></span><span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio" id="report-mnp-1" tabindex="-1"><span id="proof-mnp" aria-hidden="true"></span><figcaption>MNPの分で80万510円</figcaption><a aria-label="MNPの分で80万510円のスクリーンショットを拡大" class="proof-image" data-caption="MNPの分で80万510円" href="assets/mnp-1.jpg">
+<img alt="MNPの分で80万510円の実績報告" loading="lazy" src="assets/mnp-1.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>5回の合計69万9000円</figcaption><a aria-label="5回の合計69万9000円のスクリーンショットを拡大" class="proof-image" data-caption="5回の合計69万9000円" href="assets/mnp-2.jpg">
+<img alt="5回の合計69万9000円の実績報告" loading="lazy" src="assets/mnp-2.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+
+<figure class="pf-folio"><figcaption>約1年後の報告で、およそ180万円</figcaption><a aria-label="約1年後の報告で、およそ180万円のスクリーンショットを拡大" class="proof-image" data-caption="約1年後の報告で、およそ180万円" href="assets/mnp-4.jpg">
+<img alt="約1年後の報告で、およそ180万円の実績報告" loading="lazy" src="assets/mnp-4.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>これまでの実績82万円</figcaption><a aria-label="これまでの実績82万円のスクリーンショットを拡大" class="proof-image" data-caption="これまでの実績82万円" href="assets/mnp-5.jpg">
+<img alt="これまでの実績82万円の実績報告" loading="lazy" src="assets/mnp-5.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio" id="report-mnp-6" tabindex="-1"><figcaption>維持費を払い切って63万3400円</figcaption><a aria-label="維持費を払い切って63万3400円のスクリーンショットを拡大" class="proof-image" data-caption="維持費を払い切って63万3400円" href="assets/mnp-6.jpg">
+<img alt="維持費を払い切って63万3400円の実績報告" loading="lazy" src="assets/mnp-6.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>家電の値引きも合わせて50万8,000ポイント</figcaption><a aria-label="家電の値引きも合わせて50万8,000ポイントのスクリーンショットを拡大" class="proof-image" data-caption="家電の値引きも合わせて50万8,000ポイント" href="assets/mnp-7.jpg">
+<img alt="家電の値引きも合わせて50万8,000ポイントの実績報告" loading="lazy" src="assets/mnp-7.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>MNP＋楽天せどり・ポケカ・TikTok Lite</figcaption><a aria-label="MNP＋楽天せどり・ポケカ・TikTok Liteのスクリーンショットを拡大" class="proof-image" data-caption="MNP＋楽天せどり・ポケカ・TikTok Lite" href="assets/mnp-8.jpg">
+<img alt="MNP＋楽天せどり・ポケカ・TikTok Liteの実績報告" loading="lazy" src="assets/mnp-8.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>利益は「感覚的には100万円越え」との報告</figcaption><a aria-label="利益は「感覚的には100万円越え」との報告のスクリーンショットを拡大" class="proof-image" data-caption="利益は「感覚的には100万円越え」との報告" href="assets/mnp-9.jpg">
+<img alt="利益は「感覚的には100万円越え」との報告の実績報告" loading="lazy" src="assets/mnp-9.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>11月TikTok Liteで52万4000円</figcaption><a aria-label="11月TikTok Liteで52万4000円のスクリーンショットを拡大" class="proof-image" data-caption="11月TikTok Liteで52万4000円" href="assets/tiktok-2.jpg">
+<img alt="11月TikTok Liteで52万4000円の実績報告" loading="lazy" src="assets/tiktok-2.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+<figure class="pf-folio"><figcaption>開始から約2か月で、今月は約15万円との自己申告</figcaption><a aria-label="開始から約2か月で、今月は約15万円との自己申告のスクリーンショットを拡大" class="proof-image" data-caption="開始から約2か月で、今月は約15万円との自己申告" href="assets/tiktok-3.jpg">
+<img alt="開始から約2か月で、今月は約15万円との自己申告の実績報告" loading="lazy" src="assets/tiktok-3.jpg">
+<span aria-hidden="true" class="zoom-icon pf-zoom">＋</span>
+</a></figure>
+</div></div></section>
+<section class="chapter agenda pf-agenda"><div class="inner pf-inner"><header class="pf-program-title"><h2><small>この対談で、</small><strong>お話しすること</strong></h2></header><div class="pf-track"><h3>自己アフィリエイトの仕組み</h3><ol start="1"><li><i aria-hidden="true">01</i><p>SNSもメルマガも使わずに、最大740万円を稼いだ<strong>「毎月できる自己アフィリエイト」の正体</strong></p></li><li><i aria-hidden="true">02</i><p><strong>1回きりで終わる、</strong>ふつうの自己アフィリエイトとの違い</p></li></ol></div><div class="pf-track"><h3>スマホと回線の使い方</h3><ol start="3"><li><i aria-hidden="true">03</i><p><strong>スマホ2台・<span>1日1時間ほど</span></strong>で回す、毎月の流れ</p></li><li><i aria-hidden="true">04</i><p>この手法のキモ<strong>「池田モバイル」</strong>で、回線の天井をなくす仕組み</p></li></ol></div><div class="pf-track"><h3>毎月の収入の柱</h3><ol start="5"><li><i aria-hidden="true">05</i><p>報酬が下がっても、キャンペーンが終わっても、<strong>収入をゼロに戻さない柱</strong>の組み合わせ方</p></li><li><i aria-hidden="true">06</i><p>2027年、完全ゼロから<strong><span>毎月30万円以上</span>を目指す</strong>方法</p></li></ol></div></div></section>
+
+<section class="chapter invite rg-mid" aria-labelledby="fm-mid-title"><div class="rg-panel">
+    
+    <h2 class="rg-title ui-event-title" id="fm-mid-title"><span>池田・増田</span> <strong><span><b class="gd-yearend">年末</b>特別対談</span><span>セミナー</span></strong></h2>
+    <dl class="ui-schedule">
+      <div><dt>開催日時</dt><dd><time datetime="2026-12-23T21:00:00+09:00"><span>2026年12月23日（水）</span><span>21:00〜</span></time></dd></div>
+      <div><dt>会場</dt><dd>オンライン（Zoom）</dd></div>
+      <div><dt>参加費</dt><dd><strong>無料</strong></dd></div>
+    </dl>
+    <form class="signup-form rg-form" id="entry-middle" onsubmit="return false">
+      <label for="entry-middle-email">メールアドレスを入力してください<span class="rg-required" aria-hidden="true">必須</span></label>
+      <input id="entry-middle-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.jp" required>
+      <button class="rg-submit" type="submit" aria-describedby="mail-note-middle"><span class="gd-cta-label"><b>無料</b>で対談の席を確保する</span><span class="gd-cta-arrow" aria-hidden="true">→</span></button>
+      <p class="entry-mail-note" id="mail-note-middle">ご登録後は、<span class="entry-phrase">増田和彦、</span><span class="entry-phrase">合同会社オフィスM2、</span><span class="entry-phrase">または</span><span class="entry-phrase">提携パートナーから、</span>定期的に<span class="entry-phrase">メールマガジンを</span><span class="entry-phrase">お届けします。</span>配信はメール内のリンクからいつでも<span class="entry-phrase">解除できます。</span></p>
+      <p class="form-help" role="status"><span>確認用フォームです。</span><wbr><span>メールアドレスは送信されません。</span></p>
+    </form>
+    <div class="rg-after"><p class="gd-next"><span><b>2027</b>年に稼ぐ人は、</span><strong><span>今から</span><wbr><span>動いている人です。</span></strong></p><p class="entry-line-note">メール登録後の画面に、<strong>公式LINE</strong>の登録案内が表示されます。公式LINEも忘れずに<span class="entry-phrase">ご登録ください。</span></p><p>絶対にこの波に乗り遅れるな。<wbr>次のチャンスは何年先かわかりません。</p><p>Zoomなので、<wbr>ご自宅から参加できます。</p></div>
+    <p class="ui-hosts">登壇者　池田宜史 × 増田和彦</p>
+  </div></section>
+<section class="chapter profiles fm-profiles" aria-labelledby="fm-profile-title">
+<header class="fm-interview"><h2 id="fm-profile-title">対談の登壇者</h2><p>自己アフィは、なぜ<br><strong><em>毎月</em>できるのか？</strong></p>
+<div>「池田モバイル」を運営する池田宜史に、<wbr>マイルポイ活の達人・増田和彦がその仕組みを聞きます。</div></header><article class="fm-person fm-p1"><header class="fm-portrait">
+    <figure><img src="assets/ikeda.jpg" alt="池田 宜史さん" loading="lazy"></figure>
+    <div class="fm-identity"><span>語り手</span><p>MNP歴12年</p><h3>池田 宜史</h3><small>いけだ よしふみ</small></div></header>
+    <div class="fm-biography"><p class="fm-org">合同会社ADマーケティング 代表</p><p>携帯の乗り換え（MNP）を教えて12年。教えた人は500人を超えます。</p><p>電気通信事業者として、自社の格安SIM「池田モバイル」を<span class="sr-keep">運営しています。</span></p><p>以前は、手取り18万円。借金が250万円あり、住まいは月1万円の<span class="fm-keep">シェアハウスでした。</span></p><p>アフィリエイトもせどりもうまくいかず、教材を買っては挫折する「ノウハウコレクター」だったと言います。</p><p>今は、MNP・毎月できる自己アフィリエイト・iPhoneせどりを組み合わせて、会社員や定年前後の方に「毎月の収入の柱」の作り方を教えています。</p></div></article><article class="fm-person fm-p2"><header class="fm-portrait">
+    <figure><img src="assets/masuda-jacket.webp" alt="増田 和彦さん" loading="lazy"></figure>
+    <div class="fm-identity"><span>聞き手</span><p>マイルポイ活の達人</p><h3>増田 和彦</h3><small>ますだ かずひこ</small></div></header>
+    <div class="fm-biography"><p class="fm-org">旅費ゼロ生活・飛行機タダ乗りラボ 主宰</p><p>マイルとポイントで旅をする方法を教えています。</p><p>当日は聞き手として、池田のやり方をくわしく聞いていきます。</p></div></article></section>
+<section class="chapter audience fm-fit" aria-labelledby="fm-fit-title"><div class="fm-sheet"><header><h2 id="fm-fit-title">こんな方に<br><strong>おすすめです</strong></h2><p>当てはまる項目にチェックできます。</p></header><ul class="fm-fit-list"><li><label><input type="checkbox"><span>決まった作業をコツコツ続けるのは得意な方</span></label></li><li><label><input type="checkbox"><span>給料や年金とは別に、毎月の収入の柱がほしい方</span></label></li><li><label><input type="checkbox"><span>SNSやブログでの発信は、やりたくない（できない）方</span></label></li><li><label><input type="checkbox"><span>パソコンより、スマホのほうが使いやすい方</span></label></li><li><label><input type="checkbox"><span>2027年に向けて、今のうちに新しいことを始めておきたい方</span></label></li></ul></div><aside class="fm-conditions"><h3>こういう方には向きません</h3><ul><li>何もしなくても、お金が入ってくると思っている方</li><li>1日1時間ほどの時間も取れない方</li><li>決められたルールを守れない方</li></ul></aside></section>
+<section class="chapter faq ui-faq" aria-labelledby="fm-faq-title">
+  <div class="ui-faq-inner"><header><h2 id="fm-faq-title">よくある質問</h2></header>
+    <article class="ui-qa" aria-labelledby="ui-q1"><p class="ui-topic">参加費</p><h3 id="ui-q1"><i aria-hidden="true">Q</i><span>参加費はかかりますか？</span></h3><div class="ui-answer"><i aria-hidden="true">A</i><div><p>無料です。</p></div></div></article>
+    <article class="ui-qa" aria-labelledby="ui-q2"><p class="ui-topic">副業の経験</p><h3 id="ui-q2"><i aria-hidden="true">Q</i><span>副業をしたことがありません。<wbr><span class="ui-keep">大丈夫ですか？</span></span></h3><div class="ui-answer"><i aria-hidden="true">A</i><div><p>大丈夫です。発信も集客もしないやり方なので、ブログやSNSの経験は要りません。</p><p>作業はスマホで行い、パソコンも要りません。</p></div></div></article>
+    <article class="ui-qa" aria-labelledby="ui-q3"><p class="ui-topic">作業時間</p><h3 id="ui-q3"><i aria-hidden="true">Q</i><span>どれくらいの時間がかかりますか？</span></h3><div class="ui-answer"><i aria-hidden="true">A</i><div><p>講座で教えている方の目安は、1日1時間ほどです。</p></div></div></article>
+    <article class="ui-qa" aria-labelledby="ui-q4"><p class="ui-topic">元手</p><h3 id="ui-q4"><i aria-hidden="true">Q</i><span>元手は必要ですか？</span></h3><div class="ui-answer"><i aria-hidden="true">A</i><div><p>セミナーへの参加は無料です。</p><p>始めるときに何が必要で、いくらくらいかかるのかは、セミナーの中で正直にお話しします。</p></div></div></article>
+    <article class="ui-qa" aria-labelledby="ui-q5"><p class="ui-topic">仕組み</p><h3 id="ui-q5"><i aria-hidden="true">Q</i><span>怪しい手法では無いですか？</span></h3><div class="ui-answer"><i aria-hidden="true">A</i><div><p>そう思うのは当然です。</p><p>仕組みは、企業が新しいお客さんを増やすために出している紹介キャンペーンや特典を受け取る、というものです。</p><p>報酬が下がっていること、キャンペーンはいつまでも続かないことも含めて、隠さずにお話しします。</p></div></div></article>
+  </div>
+</section>
+<section class="chapter closing fm-close" aria-labelledby="fm-close-title">
+<header class="gd-verdict"><h2 id="fm-close-title"><img src="assets/yearend-verdict.webp" width="1536" height="1024" loading="lazy" alt="やるか、やらないかは、あなた次第です！"></h2></header>
+<div class="fm-post"><p class="fm-post-lead">毎月30万円以上の安定収入の柱を、<wbr>2027年に向けて作る。</p><p>その最初の一歩を、まずはこの対談で知ってください。</p><p>絶対にこの波に乗り遅れるな。<wbr>次のチャンスは何年先かわかりません。</p>
+<div class="fm-reply rg-panel rg-final" role="region" aria-labelledby="rg-final-title">
+    
+    <h3 class="rg-title ui-event-title" id="rg-final-title"><span>池田・増田</span> <strong><span><b class="gd-yearend">年末</b>特別対談</span><span>セミナー</span></strong></h3>
+    <dl class="ui-schedule">
+      <div><dt>開催日時</dt><dd><time datetime="2026-12-23T21:00:00+09:00"><span>2026年12月23日（水）</span><span>21:00〜</span></time></dd></div>
+      <div><dt>会場</dt><dd>オンライン（Zoom）</dd></div>
+      <div><dt>参加費</dt><dd><strong>無料</strong></dd></div>
+    </dl>
+    <form class="signup-form rg-form" id="entry-final" onsubmit="return false">
+      <label for="entry-final-email">メールアドレスを入力してください<span class="rg-required" aria-hidden="true">必須</span></label>
+      <input id="entry-final-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.jp" required>
+      <button class="rg-submit" type="submit" aria-describedby="mail-note-final"><span class="gd-cta-label"><b>無料</b>で対談の席を確保する</span><span class="gd-cta-arrow" aria-hidden="true">→</span></button>
+      <p class="entry-mail-note" id="mail-note-final">ご登録後は、<span class="entry-phrase">増田和彦、</span><span class="entry-phrase">合同会社オフィスM2、</span><span class="entry-phrase">または</span><span class="entry-phrase">提携パートナーから、</span>定期的に<span class="entry-phrase">メールマガジンを</span><span class="entry-phrase">お届けします。</span>配信はメール内のリンクからいつでも<span class="entry-phrase">解除できます。</span></p>
+      <p class="form-help" role="status"><span>確認用フォームです。</span><wbr><span>メールアドレスは送信されません。</span></p>
+    </form>
+    <div class="rg-after"><p class="gd-next"><span><b>2027</b>年に稼ぐ人は、</span><strong><span>今から</span><wbr><span>動いている人です。</span></strong></p><p class="entry-line-note">メール登録後の画面に、<strong>公式LINE</strong>の登録案内が表示されます。公式LINEも忘れずに<span class="entry-phrase">ご登録ください。</span></p><p>Zoomなので、<wbr>ご自宅から参加できます。</p></div>
+    <p class="ui-hosts">登壇者　池田宜史 × 増田和彦</p>
+  </div></div></section>
+</div></main><dialog aria-label="実績画像の拡大表示" class="lightbox"><button aria-label="閉じる" class="dismiss" type="button">×</button><figure><img alt=""/><figcaption></figcaption></figure></dialog><script src="story.js"></script></body></html>
