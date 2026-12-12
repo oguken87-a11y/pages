@@ -1619,6 +1619,15 @@ main { width: min(100%, 800px); }
   font:500 clamp(13px,2.45cqw,15px)/1.7 "Yu Gothic",Meiryo,sans-serif; letter-spacing:.012em;
 }
 #hero-entry[aria-expanded="true"] + .entry-mail-note { display:none; }
+.rg-form > .entry-notice-box,
+#hero-entry + .entry-mail-note {
+  margin:16px 0 0;
+  padding:clamp(11px,2.5cqw,17px) clamp(12px,3cqw,20px);
+  border:1px solid #7e8b98;
+  border-radius:0;
+  background:#fff;
+}
+.rg-form > .entry-notice-box > .entry-mail-note { margin:0; }
 .rg-panel .rg-form .entry-mail-note + .form-help { margin-top:6px; }
 .rg-panel .rg-after .entry-line-note,.cp-head .entry-line-note {
   margin:12px 0 16px; padding:9px 12px; border-left:3px solid #247857;
