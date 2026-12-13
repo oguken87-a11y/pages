@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>個別相談会の予約カレンダー連携手順</title>
+<meta name="claude:search" content="予約システムにGoogleカレンダーとZoomを連携するための、図解つきの手順書です。白地に黒文字で、連携ページの開き方からGoogleとZoomの許可、完了の確認までを、1列に並べた画面の見本と押す場所の印で上から順に説明します。マニュアル、操作ガイド、設定手順書とも呼べるページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#17120f,#f4eeea);--sub:light-dark(#5a524d,#b9aea8);--acc:#ff4a1c;--soft:light-dark(#fff1ec,#2a1712);--line:light-dark(#e4dcd7,#3a2c26);--card:light-dark(#ffffff,#1d1512);--gray:light-dark(#f2f2f2,#241b18);--blue:#0b5cff;--ok:light-dark(#0b7a3b,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:720px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.2;font-weight:900;margin:0 0 14px}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.3;font-weight:900;margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.hero{padding-bottom:0}
+.go{display:inline-flex;align-items:center;gap:10px;background:#0b5cff;color:#fff;font-weight:900;font-size:19px;text-decoration:none;padding:16px 26px;border-radius:999px;margin:10px 0 8px;min-height:44px}
+.go:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+figure{margin:0}
+figcaption{color:var(--sub);font-size:15px;margin-top:8px}
+svg.map{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-size:20px}
+.fact span{color:var(--sub);font-size:15px}
+.step{border-top:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;font-size:22px;margin-right:12px;vertical-align:middle;flex:none}
+.sh{display:flex;align-items:center;margin-bottom:14px}
+.sh h2{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+ol.do{padding-left:1.4em;margin:0 0 12px}
+ol.do li{margin-bottom:8px}
+.note{background:var(--gray);border-radius:12px;padding:12px 16px;font-size:16px;margin-top:10px}
+.note b{color:var(--ink)}
+/* 画面の見本 */
+.scr{background:#efefef;border-radius:14px;padding:14px;color:#212529;font-family:"Noto Sans JP",sans-serif;font-size:14px;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bar{display:flex;gap:6px;align-items:center;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:12px;font-size:12px;color:#666;overflow:hidden;white-space:nowrap}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d0d0d0;flex:none}
+.bx{background:#fff;border:1px solid #dcdcdc;border-radius:5px;margin-bottom:10px}
+.bx .hd{background:#f7f7f7;border-bottom:1px solid #dcdcdc;padding:8px 12px}
+.bx .bd{padding:10px 12px}
+.ttl{text-align:center;padding:12px}
+.ttl b{font-size:22px;font-weight:500;display:block;border-bottom:1px solid #ddd;padding-bottom:6px;margin:0 auto 6px;width:max-content;max-width:100%}
+.ttl small{font-size:11px;color:#666}
+.gbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:4px;padding:5px 9px;font-size:12px;color:#555;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.gic{width:14px;height:14px;border-radius:2px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);position:relative}
+.gic::after{content:"";position:absolute;inset:3px;background:#fff;border-radius:1px}
+.zbtn{display:inline-block;background:#007bff;color:#fff;border-radius:4px;padding:5px 12px;font-size:13px}
+.hit{position:relative;outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+.hit::after{content:"ここを押す";position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.hit.l::after{left:auto;right:calc(100% + 12px)}
+.hit.b::after{left:50%;top:calc(100% + 10px);transform:translateX(-50%)}
+.okv{color:#0b7a3b;font-weight:700}
+.dim{opacity:.45}
+/* Google・Zoom の見本 */
+.wh{background:#fff;border:1px solid #dadce0;border-radius:10px;padding:16px}
+.wh .lg{font-weight:700;font-size:15px;margin-bottom:8px}
+.acct{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #eee}
+.av{width:28px;height:28px;border-radius:50%;background:#7b5ea7;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:13px}
+.box{width:16px;height:16px;border:2px solid #1a73e8;border-radius:3px;background:#1a73e8;flex:none;margin-top:2px;position:relative}
+.box::after{content:"";position:absolute;left:3px;top:0;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.gb{border-radius:999px;padding:6px 16px;font-size:13px}
+.gb.p{background:#1a73e8;color:#fff}.gb.s{color:#1a73e8;border:1px solid #dadce0}
+.zb{background:#0b5cff;color:#fff;border-radius:8px;padding:7px 18px;font-size:13px;font-weight:700}
+.sample{font-size:13px;color:var(--sub);margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>GoogleカレンダーとZoomを、予約ページにつなぐ手順</h1>
+</div>
+</header>
+
+
+
+<section class="band step" id="s1">
+<div class="in two">
+<div>
+<div class="sh"><span class="num">1</span><h2>連携ページを開く</h2></div>
+<ol class="do">
+<li>下の<b>「連携ページを開く」</b>ボタンを押します。<br><a class="go" href="https://utage-system.com/event/member/link/IgzTbsd1qVvsocWsKYtz6Jby1NwiiVda" target="_blank" rel="noopener">連携ページを開く　→</a></li>
+<li>「アカウント連携」という画面が開きます。名前が<b>「直美UK」</b>になっているか確かめてください。</li>
+<li>画面には「Google カレンダー連携」と「Zoom連携」の2つの枠があり、どちらも<b>「未連携」</b>と出ています。</li>
+</ol>
+<p>この2つを、手順2と手順3で「連携済み」に変えていきます。</p>
+</div>
+<figure>
+<div class="scr" aria-label="アカウント連携の画面の見本">
+<div class="bar"><i></i><i></i><i></i>utage-system.com/event/member/link/…</div>
+<div class="bx ttl"><b>アカウント連携</b>直美UK<br><small>連携したアカウントは、予約が入った際のカレンダーへの予定登録や会議URLの発行に使用されます。</small></div>
+<div class="bx"><div class="hd">Google カレンダー連携</div><div class="bd">連携アカウント：未連携<br>連携するアカウントを選択：<span class="gbtn"><span class="gic"></span>Google カレンダーと連携</span></div></div>
+<div class="bx"><div class="hd">Zoom連携</div><div class="bd">Zoom連携アカウント：未連携<br><span class="zbtn">連携</span></div></div>
+</div>
+<figcaption>開いたときの画面（実際の画面を写したもの）</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band step" id="s2">
+<div class="in">
+<div class="sh"><span class="num">2</span><h2>Googleカレンダーをつなぐ</h2></div>
+<div class="two">
+<div>
+<h3>2-1　「Google カレンダーと連携」を押す</h3>
+<p>上の枠「Google カレンダー連携」の中にある白いボタンです。</p>
+<div class="scr" style="margin-top:10px">
+<div class="bx"><div class="hd">Google カレンダー連携</div><div class="bd">連携アカウント：未連携<br>連携するアカウントを選択：<br><span class="gbtn hit b" style="margin:6px 0 34px"><span class="gic"></span>Google カレンダーと連携</span></div></div>
+</div>
+</div>
+<div>
+<h3>2-2　Googleアカウントを選ぶ</h3>
+<p>Googleの画面に切り替わります。<b>ふだん予定を入れているカレンダーのアカウント</b>を選んでください。出てこなければ「別のアカウントを使用」から入ります。</p>
+<div class="wh" style="color:#202124;font-size:14px">
+<div class="lg">アカウントの選択</div>
+<div class="acct hit l" style="margin-left:96px"><span class="av">直</span><div>直美 UK<br><small style="color:#5f6368">（予定を入れているアカウント）</small></div></div>
+<div class="acct" style="color:#5f6368">別のアカウントを使用</div>
+</div>
+</div>
+</div>
+<div class="two" style="margin-top:20px">
+<div>
+<h3>2-3　チェックを入れて「続行」を押す</h3>
+<p>「utage-system.com が Google アカウントへのアクセスを求めています」のような画面が出たら、<b>カレンダーに関する項目すべてにチェック</b>を入れてから「続行」（または「許可」）を押します。</p>
+<div class="note"><b>ここが大事：</b>チェックを外したまま進むと、予定が読めずに連携が失敗します。「すべて選択」があれば、それを押すのがかんたんです。</div>
+</div>
+<figure>
+<div class="wh" style="color:#202124;font-size:14px">
+<div class="lg">utage-system.com が Google アカウントへのアクセスを求めています</div>
+<div class="chk"><span class="box"></span>Googleカレンダーの予定の表示・編集</div>
+<div class="chk"><span class="box"></span>カレンダーの一覧の表示</div>
+<div class="btns"><span class="gb s">キャンセル</span><span class="gb p hit b" style="margin-bottom:34px">続行</span></div>
+</div>
+<figcaption>Googleの許可画面の見本（実際の文言や項目の数は少し違うことがあります）</figcaption>
+</figure>
+</div>
+<p style="margin-top:16px">終わると、手順1の「アカウント連携」の画面に自動で戻ります。</p>
+</div>
+</section>
+
+<section class="band step" id="s3">
+<div class="in">
+<div class="sh"><span class="num">3</span><h2>Zoomをつなぐ</h2></div>
+<div class="two">
+<div>
+<h3>3-1　「連携」を押す</h3>
+<p>下の枠「Zoom連携」の中の青いボタンです。</p>
+<div class="scr" style="margin-top:10px">
+<div class="bx"><div class="hd">Zoom連携</div><div class="bd">Zoom連携アカウント：未連携<br><span class="zbtn hit" style="margin-top:6px">連携</span></div></div>
+</div>
+<h3>3-2　Zoomにサインインする</h3>
+<p>Zoomの画面に切り替わります。<b>相談会で使うZoomアカウント</b>でサインインしてください。すでにサインイン中なら、この画面は出ません。</p>
+<div class="note"><b>アカウントの種類に注意：</b>相談会は90分です。Zoomの無料プランは1回40分で切れてしまうので、<b>有料プランのアカウント</b>でつないでください。</div>
+</div>
+<div>
+<h3>3-3　「許可する」を押す</h3>
+<p>「UTAGE がZoomアカウントへのアクセスを求めています」という画面が出たら、下の<b>「許可する」</b>（Allow）を押します。</p>
+<div class="wh" style="color:#232333;font-size:14px">
+<div class="lg" style="color:#0b5cff">zoom</div>
+<p style="font-size:14px;margin-bottom:6px">UTAGE がお使いのアカウントへのアクセスを求めています</p>
+<p style="font-size:12px;color:#6e7680">ミーティングの作成・表示</p>
+<div class="btns"><span class="gb s" style="color:#232333">拒否</span><span class="zb hit b" style="margin-bottom:34px">許可する</span></div>
+</div>
+<p class="sample">Zoomの許可画面の見本（英語で「Allow」と出ることもあります）</p>
+<p style="margin-top:12px">終わると、また「アカウント連携」の画面に戻ります。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band step" id="s4">
+<div class="in two">
+<div>
+<div class="sh"><span class="num">4</span><h2>つながったか確かめる</h2></div>
+<p>「アカウント連携」の画面で、2か所とも<b>「未連携」がメールアドレスに変わっていれば完了</b>です。</p>
+<ol class="do">
+<li>Google カレンダー連携：連携アカウント：<b>（Googleのメールアドレス）</b></li>
+<li>Zoom連携：Zoom連携アカウント：<b>（Zoomのメールアドレス）</b></li>
+</ol>
+<p>どちらかが「未連携」のままなら、その枠のボタンをもう一度押して、手順2か手順3をやり直してください。</p>
+</div>
+<figure>
+<div class="scr" aria-label="連携が完了した画面の見本">
+<div class="bx ttl"><b>アカウント連携</b>直美UK</div>
+<div class="bx"><div class="hd">Google カレンダー連携</div><div class="bd">連携アカウント：<span class="okv">○○○○@gmail.com</span></div></div>
+<div class="bx"><div class="hd">Zoom連携</div><div class="bd">Zoom連携アカウント：<span class="okv">○○○○@gmail.com</span></div></div>
+</div>
+<figcaption>完了したときの見本（○○○○の部分に、UKさんのメールアドレスが出ます）</figcaption>
+</figure>
+</div>
+</section>
+
+</body>
+</html>
