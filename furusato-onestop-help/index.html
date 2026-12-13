@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>自治体マイページ 本人確認がうまくいかないとき</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #f4f1ea; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #2b2b2b; }
+  .page { max-width: 620px; margin: 0 auto; padding: 22px 14px 28px; }
+  h1 { font-size: 23px; line-height: 1.4; text-align: center; margin-bottom: 6px; }
+  .sub { text-align: center; font-size: 13px; color: #6b6458; margin-bottom: 18px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; box-shadow: 0 2px 0 rgba(0,0,0,.06); }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
+  .t-ok { background: #2f8f5b; } .t-why { background: #c0392b; } .t-do { background: #2c5aa0; } .t-wait { background: #b7791f; } .t-last { background: #555; }
+  h2 { font-size: 19px; line-height: 1.45; margin-bottom: 8px; }
+  p, li { font-size: 15.5px; line-height: 1.75; }
+  .red { color: #d0021b; font-weight: 700; }
+  .mark { background: linear-gradient(transparent 60%, #ffe27a 60%); font-weight: 700; }
+  .mock { border: 2px dashed #d8d2c4; border-radius: 12px; padding: 12px; margin: 10px 0; background: #fbfaf7; }
+  .mock .lbl { font-size: 13px; color: #555; }
+  .mock .box { border: 1.5px solid #bbb; border-radius: 8px; padding: 6px 10px; font-size: 15px; margin: 4px 0; background:#fff; }
+  .mock .note { font-size: 12.5px; color: #d0021b; }
+  .badge { display:inline-block; font-size: 12px; font-weight: 700; color:#2f8f5b; border:1.5px solid #2f8f5b; border-radius: 6px; padding: 0 7px; margin-left: 6px; }
+  .flow { display: flex; flex-direction: column; margin-top: 6px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; background: #eef3fb; border-radius: 12px; padding: 12px; }
+  .num { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #2c5aa0; color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step b { font-size: 16px; display: block; margin-bottom: 2px; }
+  .step .tx { font-size: 14.5px; line-height: 1.7; display: block; }
+  .arrow { text-align: center; font-size: 18px; color: #2c5aa0; line-height: 1.4; }
+  .timeline { display: flex; gap: 8px; margin-top: 10px; }
+  .tl { flex: 1; border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .tl .d { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .tl .x { font-size: 13px; line-height: 1.5; margin-top: 4px; }
+  .tl1 { background: #fdf3df; } .tl2 { background: #fde8e4; } .tl3 { background: #eee; }
+  .foot { text-align: center; font-size: 11.5px; color: #8a8375; margin-top: 6px; line-height: 1.6; }
+  @media (min-width: 600px) { h1 { font-size: 28px; } h2 { font-size: 21px; } p, li { font-size: 16.5px; } .card { padding: 22px 24px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>自治体マイページで<br>「本人確認」が通らないとき</h1>
+  <div class="sub">ふるさと納税のワンストップ特例・オンライン申請</div>
+
+  <div class="card">
+    <span class="tag t-ok">① まず安心</span>
+    <h2>赤い字は「エラー」ではありません</h2>
+    <div class="mock">
+      <div class="lbl">セイ</div>
+      <div class="box">サトウ <span class="badge">OK</span></div>
+      <div class="note">※カタカナでご入力ください。</div>
+      <div class="lbl" style="margin-top:10px">申込時の電話番号</div>
+      <div class="note">※半角数字・ハイフンなしで入力してください。</div>
+      <div class="box">080xxxxxxxx <span class="badge">OK</span></div>
+    </div>
+    <p>この赤い字は、<span class="mark">何を入れても最初からずっと出ている注意書き</span>です。入れ方は合っています。</p>
+    <p style="margin-top:8px">本当に入れ方が違うときは、<span class="red">「全角カタカナのみで入力してください」「電話番号の形式が異なります」</span>という別の文が出ます。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag t-why">② 本当の原因</span>
+    <h2>寄附したときの登録内容と<br>1文字でも違うと通りません</h2>
+    <p>このページは、入れた内容を<span class="mark">寄附したサイトに登録した情報</span>と照らし合わせています。1つでも違うと「本人確認に失敗しました」となります。</p>
+    <p style="margin-top:8px">スマホやブラウザを変えても直らないのは、このためです。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag t-do">③ こうする</span>
+    <h2>寄附したサイトを開いて、<br>そこにある情報をそのまま入れる</h2>
+    <div class="flow">
+      <div class="step"><div class="num">1</div><div><b>寄附したサイトを開く</b><span class="tx">楽天・ふるさとチョイス・さとふるなど、申し込んだサイトの「会員情報」や「寄附履歴（申込履歴）」を見る</span></div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">2</div><div><b>名前（カナ）は誰の名前？</b><span class="tx">寄附した人の名前を入れる。<span class="mark">ご主人の名義で寄附したなら、ご主人の名前</span>。自動で読み取られた名前に読み間違いがないかも1文字ずつ確認</span></div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">3</div><div><b>電話番号は「そのサイトに登録した番号」</b><span class="tx">今の携帯ではなく、<span class="mark">寄附のときに入れた番号</span>。固定電話と携帯を取り違えるケースが一番多い</span></div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">4</div><div><b>寄附年・寄附番号も確認</b><span class="tx">寄附年は「2026年」。寄附番号は、メールや届いた書類の番号と1文字ずつ見比べる（自動読み取りの読み間違いに注意）</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag t-wait">④ 全部合っているのにダメなら</span>
+    <h2>寄附のデータが、まだ自治体に<br>届いていないだけかもしれません</h2>
+    <p>寄附してから自治体マイページに反映されるまで、<span class="mark">1週間くらい（自治体によっては1か月）</span>かかります。最近寄附した分は、ほぼこれです。<br>2つの自治体でどちらもダメなのも、これで説明がつきます。</p>
+    <p style="margin-top:8px">→ 1週間あけてから、もう一度やってみる。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag t-last">⑤ 間に合わせるために</span>
+    <h2>締め切りは 2027年1月10日（必着）</h2>
+    <div class="timeline">
+      <div class="tl tl1"><div class="d">〜12月20日<br>ごろ</div><div class="x">1週間あけて<br>オンラインで<br>もう一度</div></div>
+      <div class="tl tl2"><div class="d">12月25日ごろ<br>まだダメなら</div><div class="x">郵送に切りかえ<br>（申請書＋<br>本人確認の書類のコピー）</div></div>
+      <div class="tl tl3"><div class="d">それでも<br>間に合わない</div><div class="x">確定申告で<br>同じ控除が<br>受けられる</div></div>
+    </div>
+    <p style="margin-top:14px">郵送でも、受けられる控除はオンラインとまったく同じです。年末年始は郵便も遅れるので、早めに切りかえるのが安全です。</p>
+    <p style="margin-top:8px">わからないことは、自治体マイページの「お問い合わせ」から聞けます。</p>
+  </div>
+
+  <div class="foot">参考：自治体マイページ公式ヘルプ「アカウント登録時の本人確認に失敗する」「本人確認対処法」</div>
+</div>
+</body>
+</html>
