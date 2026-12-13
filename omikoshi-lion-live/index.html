@@ -71,6 +71,8 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);borde
 @keyframes lamp{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.onair .msg::before{animation:none}}
 @media (prefers-color-scheme:dark){.onair .msg{color:#f87171;border-color:rgba(248,113,113,.6)}}
+.onair .msg.stop{color:var(--sub);border-color:var(--line);box-shadow:none;text-shadow:none}
+.onair .msg.stop::before{background:var(--sub);box-shadow:none;animation:none}
 .times{display:flex;flex-wrap:wrap;gap:4px 22px}
 .times .t{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .times .t small{font-size:12px;font-weight:600;color:var(--sub);margin-right:6px}
@@ -80,8 +82,8 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);borde
 <body>
 <div class="wrap">
   <div class="live">
-    <div class="onair"><span class="msg">1時間に1回 更新中</span></div>
-    <div class="times"><span class="t"><small>最終更新</small><span id="upd">—</span></span><span class="t next"><small>次回更新予定</small><span id="nxt">—</span></span></div>
+    <div class="onair"><span class="msg stop">集計停止中</span></div>
+    <div class="times"><span class="t"><small>最終更新</small><span id="upd">—</span></span><span id="nxt" hidden></span></div>
   </div>
   <h1>🦁 ライオン兄さん祭り 集客ボード</h1>
   <div class="sub">12/5（土）20:00 セミナー</div>
@@ -139,8 +141,6 @@ function start(d){
   var up=new Date(d.updated);
   $('upd').textContent=md(up)+'（'+w(up)+'）'+hm(up);
   // 次回＝最終更新の1時間後（Googleの1時間ごとの自動実行は数分ずれるので「ごろ」）
-  var nx=new Date(up.getTime()+3600000);
-  $('nxt').textContent=nx<new Date()?'まもなく':md(nx)+'（'+w(nx)+'）'+hm(nx)+'ごろ';
   var note='アクセス＝LPを見た人数（UTAGEの登録経路データ）／登録＝メール登録した人数（テスト登録は除く）。';
   if(d.logSince){var ls=new Date(d.logSince);note+='下のアクセスログは '+md(ls)+' '+hm(ls)+' からの記録です。'}
   else note+='下のアクセスログは、記録が始まると出ます。';

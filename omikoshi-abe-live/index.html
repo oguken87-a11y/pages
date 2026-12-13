@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>安部さん祭り 第2弾 集客ボード</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e6e3dc;--acc:#c2410c;--acc-soft:#fbe6d6;--good:#15803d;--blue:#2563eb;--blue-soft:#e8f0fe;--head:#1e4fc2;--stripe:#f2f2f4;--hover:#e6e6ea}
+@media (prefers-color-scheme:dark){:root{--bg:#131314;--card:#1d1d1f;--ink:#f2f2f2;--sub:#a1a1a6;--line:#333336;--acc:#fb923c;--acc-soft:#4a2610;--good:#4ade80;--blue:#60a5fa;--blue-soft:#18284a;--head:#1e3a8a;--stripe:#27272a;--hover:#323236}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}
+h2{font-size:17px;margin:0}
+.sub{color:var(--sub);font-size:12px}
+.demo{background:var(--acc-soft);border-radius:8px;padding:6px 12px;font-size:12px;margin:10px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi .l{color:var(--sub);font-size:12px}
+.kpi .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.hint{font-size:13px;background:var(--acc-soft);padding:8px 14px;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sorts{display:flex;gap:4px}
+.sorts button{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer}
+.sorts button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:600}
+th.tl,td.tl{text-align:left}
+#list tbody tr{cursor:pointer}
+#list tbody tr.st td{background:var(--stripe)}
+#list tbody tr:hover td{background:var(--hover)}
+#list thead th{background:var(--head);color:#fff;font-size:15px;font-weight:800;text-align:center;padding:11px 12px;border-bottom:0}
+#list tbody tr.rk td{font-weight:700;background:var(--blue-soft)}
+#list tbody tr.rk td:first-child{box-shadow:inset 5px 0 0 var(--blue)}
+#list tbody tr.on td{background:var(--acc-soft);font-weight:700}
+#list tbody tr.all td,#list tbody tr.all.on td{background:transparent}
+/* メダル＝丸（金・銀・銅）＋下に青いリボン2本 */
+.medal,.msp{display:inline-block;position:relative;width:24px;height:24px;margin-right:10px;vertical-align:middle}
+.msp{height:1px}
+#list tbody tr.rk td{padding-top:9px;padding-bottom:13px}
+.medal{top:-3px}
+.medal::before,.medal::after{content:"";position:absolute;top:12px;width:10px;height:20px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.medal::before{left:1px;transform:rotate(25deg)}
+.medal::after{right:1px;transform:rotate(-25deg)}
+.medal i{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.3)}
+.m1 i{background:linear-gradient(135deg,#fff4b8 0%,#f5c518 45%,#b8860b 100%);color:#5b3a00}
+.m2 i{background:linear-gradient(135deg,#ffffff 0%,#c9ced6 45%,#858d97 100%);color:#2f343a}
+.m3 i{background:linear-gradient(135deg,#ffd9b3 0%,#cd7f32 50%,#8b4f1d 100%);color:#3a1d04}
+#list tr.all td{border-bottom:2px solid var(--line)}
+.no{color:var(--sub);font-size:12px;margin-right:6px;font-weight:400}
+.mini{display:inline-block;height:6px;border-radius:3px;background:var(--blue);vertical-align:middle;margin-left:6px}
+.detail .bar h2 small{font-weight:400}
+.filters{display:flex;gap:8px}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+#log td,#log th{text-align:left}
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--sub)}
+.foot{padding:8px 14px}
+/* 一番上の「更新中」帯 */
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.onair{display:flex;align-items:center;gap:10px}
+/* 「更新中」＝点灯しているランプ（控えめなネオン） */
+.onair .msg{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#dc2626;border:1.5px solid rgba(220,38,38,.55);border-radius:8px;padding:4px 12px;box-shadow:0 0 6px rgba(220,38,38,.25),inset 0 0 6px rgba(220,38,38,.12);text-shadow:0 0 6px rgba(220,38,38,.35)}
+.onair .msg::before{content:"";width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 4px 1px rgba(239,68,68,.7);animation:lamp 2.6s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.onair .msg::before{animation:none}}
+@media (prefers-color-scheme:dark){.onair .msg{color:#f87171;border-color:rgba(248,113,113,.6)}}
+.times{display:flex;flex-wrap:wrap;gap:4px 22px}
+.times .t{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.times .t small{font-size:12px;font-weight:600;color:var(--sub);margin-right:6px}
+.times .t.next{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="live">
+    <div class="onair"><span class="msg">1時間に1回 更新中</span></div>
+    <div class="times"><span class="t"><small>最終更新</small><span id="upd">—</span></span><span class="t next"><small>次回更新予定</small><span id="nxt">—</span></span></div>
+  </div>
+  <h1>🏮 安部さん祭り 第2弾 集客ボード</h1>
+  <div class="sub">12/22（火）20:00 セミナー　安部太登 × 増田和彦</div>
+  <div class="demo" id="msg">読み込み中…</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <div class="hint">👆 名前をクリックすると詳細データが出ます</div>
+    <div class="bar">
+      <h2>リストホルダーごとの集計</h2>
+      <div class="sorts">
+        <button data-s="desc" class="on">登録 多い順</button>
+        <button data-s="asc">少ない順</button>
+        <button data-s="no">名前順</button>
+      </div>
+    </div>
+    <div class="tbl"><table id="list"></table></div>
+  </div>
+
+  <div class="card detail" id="detail">
+    <div class="bar">
+      <h2 id="title"></h2>
+      <div class="filters">
+        <select id="fRes"><option value="">すべて</option><option value="1">登録</option><option value="0">未登録</option></select>
+        <select id="fSrc"><option value="">流入元：すべて</option></select>
+      </div>
+    </div>
+    <div class="tbl"><table id="log"></table></div>
+    <div class="sub foot" id="more"></div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+var DATA_URL='https://script.google.com/macros/s/AKfycbxjx-Rm2DdMIbvYbixGA1GXKAJM6Oo2abgHS1yyPiniwXLnt3FS_zjhTlFVL9JMJgpt/exec?data=abe';
+var H=[],byNo={},S={},ALL,EV=[],sel='',sortMode='desc',D;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return n.toLocaleString('ja-JP')}
+function rate(r,a){return a?(r/a*100).toFixed(1)+'%':'—'}
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+function hm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function w(d){return '日月火水木金土'[d.getDay()]}
+function evOf(no){return no?EV.filter(function(e){return e.h===no}):EV}
+function nameOf(no){return byNo[no]?byNo[no].name:'（経路なし）'}
+
+function start(d){
+  D=d;H=d.holders||[];
+  H.forEach(function(h){byNo[h.no]=h;S[h.no]=h});
+  ALL={acc:0,todayA:0,h1A:0,reg:0,line:0,todayR:0,h1R:0};
+  H.forEach(function(h){for(var k in ALL)ALL[k]+=h[k]||0});
+  EV=(d.log||[]).map(function(r){return{at:new Date(r[0]),h:r[1],src:r[2],reg:r[3]===1}});
+  var up=new Date(d.updated);
+  $('upd').textContent=md(up)+'（'+w(up)+'）'+hm(up);
+  // 次回＝最終更新の1時間後（Googleの1時間ごとの自動実行は数分ずれるので「ごろ」）
+  var nx=new Date(up.getTime()+3600000);
+  $('nxt').textContent=nx<new Date()?'まもなく':md(nx)+'（'+w(nx)+'）'+hm(nx)+'ごろ';
+  var note='アクセス＝LPを見た人数（UTAGEの登録経路データ）／登録＝メール登録した人数（テスト登録は除く）。';
+  if(d.logSince){var ls=new Date(d.logSince);note+='下のアクセスログは '+md(ls)+' '+hm(ls)+' からの記録です。'}
+  else note+='下のアクセスログは、記録が始まると出ます。';
+  if(d.untrackedReg)note+='リストホルダーのURLを通らずに登録した '+d.untrackedReg+'人は数に入れていません。';
+  $('msg').textContent=note;
+  $('kpis').innerHTML=[
+    ['アクセス（全体）',fmt(ALL.acc),'今日 +'+ALL.todayA+'／直近1時間 +'+ALL.h1A],
+    ['登録（全体）',fmt(ALL.reg),'今日 +'+ALL.todayR+'／直近1時間 +'+ALL.h1R],
+    ['メール登録率',rate(ALL.reg,ALL.acc),'アクセスのうちメール登録した割合'],
+    ['LINE登録率',rate(ALL.line,ALL.acc),'LINE登録 '+fmt(ALL.line)+'人（メール登録者の '+rate(ALL.line,ALL.reg)+'）']
+  ].map(function(k){return'<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="d">'+k[2]+'</div></div>'}).join('');
+  renderList();renderDetail();
+}
+
+function row(no,label,x,mx,rk,st){
+  var cls=(no===''?'all ':'')+(rk?'rk rk'+rk+' ':'')+(st?'st ':'')+(sel===no?'on':'');
+  return'<tr data-no="'+no+'" class="'+cls+'"><td class="tl">'+label+'</td>'+
+   '<td><b>'+fmt(x.reg)+'</b>'+(mx?'<span class="mini" style="width:'+Math.round(50*x.reg/mx)+'px"></span>':'')+'</td>'+
+   '<td>'+fmt(x.acc)+'</td><td>'+rate(x.reg,x.acc)+'</td><td>'+rate(x.line,x.acc)+'</td>'+
+   '<td>'+(x.todayR?'+'+x.todayR:'0')+'</td><td>'+(x.h1R?'+'+x.h1R:'0')+'</td></tr>'}
+function renderList(){
+  var list=H.slice();
+  if(sortMode==='desc')list.sort(function(a,b){return b.reg-a.reg||a.no.localeCompare(b.no)});
+  if(sortMode==='asc')list.sort(function(a,b){return a.reg-b.reg||a.no.localeCompare(b.no)});
+  var mx=Math.max.apply(null,H.map(function(h){return h.reg}).concat([1]));
+  var s='<thead><tr><th class="tl">リストホルダー</th><th>登録</th><th>アクセス</th><th>メール登録率</th><th>LINE登録率</th><th>今日の登録</th><th>直近1時間</th></tr></thead><tbody>';
+  // 順位は並び順に関係なく「登録の多さ」で決める（同じ数は同じ順位・登録0人はメダルなし）
+  var rank={};H.forEach(function(h){if(h.reg>0)rank[h.no]=1+H.filter(function(o){return o.reg>h.reg}).length});
+  s+=row('','<span class="msp"></span>全員',ALL,0,0);
+  // メダルの無い行（4位以下）はグレー→白→グレー…の縞にする（並び替えても上から交互）
+  var z=0;
+  list.forEach(function(h){
+    var r=rank[h.no]<=3?rank[h.no]:0;
+    // 名前の横の番号は出さない（1〜3位はメダル、4位以下は同じ幅の空き）
+    var label=(r?'<span class="medal m'+r+'" title="'+r+'位"><i>'+r+'</i></span>':'<span class="msp"></span>')+esc(h.name);
+    s+=row(h.no,label,h,mx,r,!r&&(z++%2===0))});
+  $('list').innerHTML=s+'</tbody>';
+  $('list').querySelectorAll('tbody tr').forEach(function(tr){tr.onclick=function(){sel=tr.dataset.no;renderList();renderDetail();$('detail').scrollIntoView({behavior:'smooth',block:'start'})}});
+}
+function renderDetail(){
+  var x=sel?S[sel]:ALL;
+  $('title').innerHTML=(sel?esc(nameOf(sel))+' さんのアクセスログ':'全員のアクセスログ')+' <small class="sub">登録 '+x.reg+'／アクセス '+x.acc+'／メール登録率 '+rate(x.reg,x.acc)+'／LINE登録率 '+rate(x.line,x.acc)+'</small>';
+  var srcs=[];evOf(sel).forEach(function(e){if(srcs.indexOf(e.src)<0)srcs.push(e.src)});
+  var fs=$('fSrc'),cur=fs.value;
+  fs.innerHTML='<option value="">流入元：すべて</option>'+srcs.map(function(s){return'<option'+(s===cur?' selected':'')+'>'+esc(s)+'</option>'}).join('');
+  renderLog();
+}
+function renderLog(){
+  var fr=$('fRes').value, fs=$('fSrc').value;
+  var list=evOf(sel).filter(function(e){return(fr===''||String(+e.reg)===fr)&&(fs===''||e.src===fs)});
+  var s='<thead><tr><th>日時</th><th>リストホルダー</th><th>流入元</th><th>結果</th></tr></thead><tbody>';
+  list.slice(0,300).forEach(function(e){
+    s+='<tr><td>'+md(e.at)+'('+w(e.at)+') '+hm(e.at)+'</td><td>'+esc(nameOf(e.h))+'</td><td>'+esc(e.src)+'</td>';
+    s+='<td>'+(e.reg?'<span class="ok">登録</span>':'<span class="ng">未登録</span>')+'</td></tr>'});
+  $('log').innerHTML=s+'</tbody>';
+  $('more').textContent=list.length?(list.length+' 件'+(list.length>300?'（新しい順に300件まで表示）':'・新しい順')):'まだ記録がありません';
+}
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){sortMode=b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('on',x===b)});renderList()}});
+$('fRes').onchange=$('fSrc').onchange=renderLog;
+fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){if(!d.holders)throw 0;start(d)})
+ .catch(function(){$('msg').textContent='データを読み込めませんでした。少し待ってから開き直してください。'});
+})();
+</script>
+</body>
+</html>
