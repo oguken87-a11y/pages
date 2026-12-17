@@ -1044,8 +1044,8 @@ main { width: min(100%, 800px); }
   color:#203951; font:600 clamp(16px,3.2cqw,24px)/var(--cor-leading) var(--cor-min);
 }
 .cor-people .cor-quote p { margin:0; line-height:var(--cor-leading); }
-.cor-people .cor-card:first-child .cor-quote p { padding-left:.5em; text-indent:-.5em; }
-.cor-people .cor-card:first-child .cor-quote p:last-child,.cor-people .cor-quote strong { color:var(--cor-red); font-weight:700; }
+.cor-people .cor-card:not(.cor-source) .cor-quote p { padding-left:.5em; text-indent:-.5em; }
+.cor-people .cor-card:not(.cor-source) .cor-quote p:last-child,.cor-people .cor-quote strong { color:var(--cor-red); font-weight:700; }
 .cor-people .cor-quote strong { background:linear-gradient(transparent 89%,#dec588 89%); box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 .cor-people .cor-quote .letter-number { white-space:nowrap; color:var(--cor-navy); }
 .cor-people .cor-quote + .cor-facts { margin-top:clamp(13px,2.7cqw,20px); }
@@ -1054,6 +1054,11 @@ main { width: min(100%, 800px); }
 .cor-people .cor-amount small { color:inherit; font:700 .83em/1.2 var(--cor-min); }
 .cor-people .cor-story { margin-top:8px; color:var(--cor-text); font:500 clamp(15px,2.8cqw,18px)/1.86 var(--cor-sans); }
 .cor-people .cor-story p { margin:0; }
+.cor-people .cor-work-note > span { white-space:nowrap; }
+.cor-people .cor-card > .cor-work-note {
+  margin:12px 0 0; padding-left:1em; text-indent:-1em; color:var(--cor-text);
+  font:500 clamp(15px,2.6cqw,18px)/1.75 var(--cor-sans); text-wrap:pretty;
+}
 .cor-people .cor-story p + p { margin-top:4px; }
 .cor-people .pf-chart { margin:15px 0 0; padding:12px 12px 9px; background:#f5f4ec; border:1px solid #d8d1bd; }
 .cor-people .pf-chart-unit { display:block; font:600 12px/1.2 var(--cor-sans); color:#52616e; }
@@ -1470,11 +1475,11 @@ main { width: min(100%, 800px); }
 .cor-people .gold-amount .amount-display small,.cor-people .gold-exact .amount-display small {
   font:800 .46em/1 var(--cor-min); letter-spacing:-.13em; padding:0 .03em; color:inherit;
 }
-.cor-people .cor-card:nth-child(5) .cor-quote strong {
+.cor-people .cor-source .cor-quote p:not(.gold-exact) strong {
   display:block; width:fit-content; max-width:100%; background:linear-gradient(transparent 90%,#d9bf83 90%);
   font:700 clamp(21px,4.7cqw,35px)/1.55 var(--cor-min);
 }
-.cor-people .cor-source:last-child .cor-quote {
+.cor-people .cor-source + .cor-source .cor-quote {
   padding-left:0; border:0; background:none;
 }
 .cor-people .gold-exact .amount-display { font-size:clamp(48px,22.7cqw,113px); }
