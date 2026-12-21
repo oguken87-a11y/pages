@@ -605,8 +605,8 @@ function soap(node,index){
   },reset(){g.canvas.remove();clear(g);wall.style.removeProperty('opacity');wall.style.removeProperty('transform')}
  }
 }
-// Wait a whole interval after entry or a return from the background. No backlog.
-function sequence(section,create,period,stride,duration,sourceDuration){
+// Wait the initial delay after entry or a return from the background. No backlog.
+function sequence(section,create,period,stride,duration,sourceDuration,firstDelay=period){
  let effects,visible=false,active=false,task=0,request=0,due=0;
  function reset(){
   clearTimeout(task);cancelAnimationFrame(request);
@@ -638,7 +638,7 @@ function sequence(section,create,period,stride,duration,sourceDuration){
   const run=visible&&!document.hidden&&!reduced.matches;
   if(run===active)return;
   active=run;reset();
-  if(run){due=performance.now()+period;schedule()}
+  if(run){due=performance.now()+firstDelay;schedule()}
  }
  const io=new IntersectionObserver(entries=>{
   const last=entries[entries.length-1];
@@ -652,7 +652,7 @@ function sequence(section,create,period,stride,duration,sourceDuration){
  else reduced.addListener(sync)
 }
 const row=document.querySelector('.risk'),bubbles=document.querySelector('.benefits');
-sequence(row,()=>Array.from(row.querySelectorAll('.risk-tile'),stone),5000,0,360,720);
+sequence(row,()=>Array.from(row.querySelectorAll('.risk-tile'),stone),10000,0,360,720,5000);
 sequence(bubbles,()=>{
  const [top,left,bottom]=bubbles.querySelectorAll('.benefit');
  return [left,top,bottom].map(soap)
