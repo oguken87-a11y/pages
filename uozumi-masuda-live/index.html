@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>魚住さん対談セミナー 集客ボード</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e6e3dc;--acc:#c2410c;--acc-soft:#fbe6d6;--good:#15803d;--blue:#2563eb;--blue-soft:#e8f0fe;--head:#1e4fc2;--stripe:#f2f2f4;--hover:#e6e6ea}
+@media (prefers-color-scheme:dark){:root{--bg:#131314;--card:#1d1d1f;--ink:#f2f2f2;--sub:#a1a1a6;--line:#333336;--acc:#fb923c;--acc-soft:#4a2610;--good:#4ade80;--blue:#60a5fa;--blue-soft:#18284a;--head:#1e3a8a;--stripe:#27272a;--hover:#323236}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}
+h2{font-size:17px;margin:0}
+.sub{color:var(--sub);font-size:12px}
+.demo{background:var(--acc-soft);border-radius:8px;padding:6px 12px;font-size:12px;margin:10px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi .l{color:var(--sub);font-size:12px}
+.kpi .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:600}
+th.tl,td.tl{text-align:left}
+#list tbody tr.st td{background:var(--stripe)}
+#list thead th{background:var(--head);color:#fff;font-size:15px;font-weight:800;text-align:center;padding:11px 12px;border-bottom:0}
+.mini{display:inline-block;height:6px;border-radius:3px;background:var(--blue);vertical-align:middle;margin-left:6px}
+.foot{padding:8px 14px}
+/* 一番上の「更新中」帯 */
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.onair{display:flex;align-items:center;gap:10px}
+/* 「更新中」＝点灯しているランプ（控えめなネオン） */
+.onair .msg{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#dc2626;border:1.5px solid rgba(220,38,38,.55);border-radius:8px;padding:4px 12px;box-shadow:0 0 6px rgba(220,38,38,.25),inset 0 0 6px rgba(220,38,38,.12);text-shadow:0 0 6px rgba(220,38,38,.35)}
+.onair .msg::before{content:"";width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 4px 1px rgba(239,68,68,.7);animation:lamp 2.6s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.onair .msg::before{animation:none}}
+@media (prefers-color-scheme:dark){.onair .msg{color:#f87171;border-color:rgba(248,113,113,.6)}}
+.times{display:flex;flex-wrap:wrap;gap:4px 22px}
+.times .t{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.times .t small{font-size:12px;font-weight:600;color:var(--sub);margin-right:6px}
+.times .t.next{color:var(--sub)}
+#list tr.all td{font-weight:700}
+.url{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px}
+.url a{color:var(--blue);font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.url button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 14px;cursor:pointer}
+@media (max-width:480px){.url a{font-size:14px}th,td{padding:8px}#list thead th{font-size:12px;padding:10px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="live">
+    <div class="onair"><span class="msg">1時間に1回 更新中</span></div>
+    <div class="times"><span class="t"><small>最終更新</small><span id="upd">—</span></span><span class="t next"><small>次回更新予定</small><span id="nxt">—</span></span></div>
+  </div>
+  <h1>魚住さん対談セミナー 集客ボード</h1>
+  <div class="sub">1/7（木）22:00 セミナー　魚住志麻 × 増田和彦</div>
+  <div class="demo" id="msg">読み込み中…</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div class="bar"><h2>集客用URL</h2></div>
+    <div class="url"><a id="lp" href="https://meta.tabizero.com/p/9R11EXJnMq1s" target="_blank" rel="noopener">https://meta.tabizero.com/p/9R11EXJnMq1s</a><button id="cp" type="button">コピー</button></div>
+  </div>
+  <div class="card">
+    <div class="bar"><h2>日ごとの集計</h2></div>
+    <div class="tbl"><table id="list"></table></div>
+  </div>
+</div>
+<script>
+(function(){
+var DATA_URL='https://script.google.com/macros/s/AKfycbxjx-Rm2DdMIbvYbixGA1GXKAJM6Oo2abgHS1yyPiniwXLnt3FS_zjhTlFVL9JMJgpt/exec?data=uozumi';
+function $(id){return document.getElementById(id)}
+function fmt(n){return n.toLocaleString('ja-JP')}
+function rate(r,a){return a?(r/a*100).toFixed(1)+'%':'—'}
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'}
+function hm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function row(label,x,cls){return'<tr class="'+cls+'"><td class="tl">'+label+'</td><td><b>'+fmt(x.reg)+'</b></td><td>'+fmt(x.acc)+'</td><td>'+rate(x.reg,x.acc)+'</td><td>'+fmt(x.line)+'</td></tr>'}
+function start(d){
+  var up=new Date(d.updated),nx=new Date(d.updated+3600000);
+  $('upd').textContent=md(up)+hm(up);
+  $('nxt').textContent=nx<new Date()?'まもなく':md(nx)+hm(nx)+'ごろ';
+  $('msg').textContent='アクセス＝LPを見た人数／登録＝メール登録した人数（テスト登録は除く）。';
+  $('kpis').innerHTML=[
+    ['アクセス',fmt(d.acc),'今日 +'+d.todayA+'／直近1時間 +'+d.h1A],
+    ['登録',fmt(d.reg),'今日 +'+d.todayR+'／直近1時間 +'+d.h1R],
+    ['メール登録率',rate(d.reg,d.acc),'アクセスのうちメール登録した割合'],
+    ['LINE登録率',rate(d.line,d.acc),'LINE登録 '+fmt(d.line)+'人（メール登録者の '+rate(d.line,d.reg)+'）']
+  ].map(function(k){return'<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="d">'+k[2]+'</div></div>'}).join('');
+  $('list').innerHTML='<thead><tr><th class="tl">日付</th><th>登録</th><th>アクセス</th><th>メール登録率</th><th>LINE登録</th></tr></thead><tbody>'+
+    row('合計',d,'all')+d.days.map(function(x,i){return row(md(new Date(x.d+'T00:00:00')),x,i%2?'':'st')}).join('')+'</tbody>';
+}
+$('cp').onclick=function(){var b=this;navigator.clipboard.writeText($('lp').href).then(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1500)})};
+fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){if(!d.days)throw 0;start(d)})
+ .catch(function(){$('msg').textContent='データを読み込めませんでした。少し待ってから開き直してください。'});
+})();
+</script>
+</body>
+</html>
