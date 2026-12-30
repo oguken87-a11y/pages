@@ -46,10 +46,7 @@ th.tl,td.tl{text-align:left}
 .times .t small{font-size:12px;font-weight:600;color:var(--sub);margin-right:6px}
 .times .t.next{color:var(--sub)}
 #list tr.all td{font-weight:700}
-.url{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px}
-.url a{color:var(--blue);font-size:16px;font-weight:700;overflow-wrap:anywhere}
-.url button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 14px;cursor:pointer}
-@media (max-width:480px){.url a{font-size:14px}th,td{padding:8px}#list thead th{font-size:12px;padding:10px 6px}}
+@media (max-width:480px){th,td{padding:8px}#list thead th{font-size:12px;padding:10px 6px}}
 </style>
 </head>
 <body>
@@ -62,10 +59,6 @@ th.tl,td.tl{text-align:left}
   <div class="sub">1/7（木）22:00 セミナー　魚住志麻 × 増田和彦</div>
   <div class="demo" id="msg">読み込み中…</div>
   <div class="kpis" id="kpis"></div>
-  <div class="card">
-    <div class="bar"><h2>集客用URL</h2></div>
-    <div class="url"><a id="lp" href="https://meta.tabizero.com/p/9R11EXJnMq1s" target="_blank" rel="noopener">https://meta.tabizero.com/p/9R11EXJnMq1s</a><button id="cp" type="button">コピー</button></div>
-  </div>
   <div class="card">
     <div class="bar"><h2>日ごとの集計</h2></div>
     <div class="tbl"><table id="list"></table></div>
@@ -94,7 +87,6 @@ function start(d){
   $('list').innerHTML='<thead><tr><th class="tl">日付</th><th>登録</th><th>アクセス</th><th>メール登録率</th><th>LINE登録</th></tr></thead><tbody>'+
     row('合計',d,'all')+d.days.map(function(x,i){return row(md(new Date(x.d+'T00:00:00')),x,i%2?'':'st')}).join('')+'</tbody>';
 }
-$('cp').onclick=function(){var b=this;navigator.clipboard.writeText($('lp').href).then(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1500)})};
 fetch(DATA_URL).then(function(r){return r.json()}).then(function(d){if(!d.days)throw 0;start(d)})
  .catch(function(){$('msg').textContent='データを読み込めませんでした。少し待ってから開き直してください。'});
 })();
