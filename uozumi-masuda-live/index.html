@@ -112,7 +112,7 @@ function start(d){
   $('list').innerHTML=table('日付',d,d.days,function(x){return md(new Date(x.d+'T00:00:00'))});
   if(Array.isArray(d.routes)){
     $('routes').innerHTML=table('登録経路',d,d.routes,function(x){return x.name});
-    $('routeNote').textContent='「経路なし」は登録経路の記録がない人、「対象外の経路」は別のLPなどの経路が記録された人です。経路別に確認できないアクセス数・登録率は「—」で表示します。';
+    $('routeNote').textContent='「経路なし」には、過去の別セミナーの経路だけが残っている人も含みます。アクセス数は全体から今回の各経路のアクセス数を引いた推計値で、メール登録率もこの人数をもとに計算しています。';
   }else{
     $('routeNote').textContent='登録経路別のデータを取得できませんでした。次の更新後にご確認ください。';
   }
